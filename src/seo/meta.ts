@@ -1,0 +1,91 @@
+import type { MetaDescriptor } from 'react-router'
+import { site } from '../config'
+import { projectStyle, type ProjectId } from '../data/projects'
+import { dictionaries } from '../i18n/language'
+import { defaultLanguage, languageCodes, languageFromPath, pathInLanguage, type Language } from '../routing/paths'
+import { defaultVariant, variants, type VariantId } from '../variants/registry'
+
+type PageMeta = {
+  pathname: string
+  title: string
+  description: string
+  themeColor: string
+  // Only the agency's home page is meant for search results.
+  indexable: boolean
+}
+
+// The home page in one design variant. Only the default variant is indexed; the others exist for comparing.
+export function portfolioMeta(pathname: string, variant: VariantId): MetaDescriptor[] {
+  const t = dictionaries[languageFromPath(pathname)]
+  return pageMeta({
+    pathname,
+    title: `${site.brand} · ${t.meta.title}`,
+    description: t.meta.description,
+    themeColor: variants.find((item) => item.id === variant)?.paper ?? variants[0].paper,
+    indexable: variant === defaultVariant,
+  })
+}
+
+// A concept page is a showcase for an invented business, so it stays out of search results.
+export function projectMeta(pathname: string, id: ProjectId): MetaDescriptor[] {
+  const t = dictionaries[languageFromPath(pathname)]
+  const text = t.projects[id]
+  return pageMeta({
+    pathname,
+    title: `${text.name} · ${t.work.concept} ${site.brand}`,
+    description: text.summary,
+    themeColor: projectStyle(id).background,
+    indexable: false,
+  })
+}
+
+export function absoluteUrl(pathname: string): string {
+  return `${__SITE_URL__}${pathname}`
+}
+
+function pageMeta(page: PageMeta): MetaDescriptor[] {
+  const pathname = withoutTrailingSlash(page.pathname)
+  return [
+    { title: page.title },
+    { name: 'description', content: page.description },
+    { name: 'theme-color', content: page.themeColor },
+    ...(page.indexable ? [] : [{ name: 'robots', content: 'noindex' }]),
+    { tagName: 'link', rel: 'canonical', href: absoluteUrl(pathname) },
+    ...languageAlternates(pathname),
+    ...socialPreview(page, pathname),
+  ]
+}
+
+// Tells search engines where the same page is in each language.
+function languageAlternates(pathname: string): MetaDescriptor[] {
+  const alternate = (hrefLang: string, language: Language) => ({
+    tagName: 'link',
+    rel: 'alternate',
+    hrefLang,
+    href: absoluteUrl(pathInLanguage(pathname, language)),
+  })
+  return [...languageCodes.map((language) => alternate(language, language)), alternate('x-default', defaultLanguage)]
+}
+
+// The card shown when the page is shared on WhatsApp, Facebook, LinkedIn or X.
+function socialPreview(page: PageMeta, pathname: string): MetaDescriptor[] {
+  const language = languageFromPath(pathname)
+  return [
+    { property: 'og:type', content: 'website' },
+    { property: 'og:site_name', content: site.brand },
+    { property: 'og:title', content: page.title },
+    { property: 'og:description', content: page.description },
+    { property: 'og:url', content: absoluteUrl(pathname) },
+    { property: 'og:locale', content: socialLocales[language] },
+    { property: 'og:image', content: absoluteUrl('/og-image.png') },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ]
+}
+
+const socialLocales: Record<Language, string> = { fr: 'fr_FR', ar: 'ar_AR', en: 'en_GB' }
+
+function withoutTrailingSlash(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+}

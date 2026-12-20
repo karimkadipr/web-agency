@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+  Every variant uses the same token names (paper, ink, muted, line, card, accent, and the font roles).
+  The values below are the Editorial ones; each html[data-variant] block swaps them.
+*/
+@theme {
+  --color-paper: #f6f5f1;
+  --color-ink: #111111;
+  --color-muted: #66645e;
+  --color-line: #dcd9d0;
+  --color-card: #ffffff;
+  --color-accent: #e4572e;
+
+  /* Extra colours, used by the Bold variant only */
+  --color-lime: #d8f55c;
+  --color-lilac: #cdbcff;
+  --color-pink: #ffbdd6;
+  --color-sky: #a6d8ff;
+
+  --font-display: "Instrument Serif", "Amiri", Georgia, serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
+}
+
+/* Editorial in Arabic: Amiri plays the role of the thin Latin serif. */
+html[dir="rtl"] {
+  --font-display: "Amiri", "Instrument Serif", serif;
+  --font-body: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+}
+
+/* Studio: near-black, warm off-white text, one signal red. Grotesk headlines, mono labels. */
+html[data-variant="studio"] {
+  --color-paper: #0b0b0c;
+  --color-ink: #f2f0ea;
+  --color-muted: #8f8d87;
+  --color-line: #27272b;
+  --color-card: #141416;
+  --color-accent: #ff3d2e;
+  --font-display: "Space Grotesk", "Noto Kufi Arabic", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+html[data-variant="studio"][dir="rtl"] {
+  --font-display: "Noto Kufi Arabic", "Space Grotesk", sans-serif;
+}
+
+/* Bold: warm cream, black ink, loud orange plus a few candy colours. Heavy grotesk headlines. */
+html[data-variant="bold"] {
+  --color-paper: #fff8ee;
+  --color-ink: #151312;
+  --color-muted: #625c53;
+  --color-line: #e9dcc9;
+  --color-card: #ffffff;
+  --color-accent: #ff5b1f;
+  --font-display: "Bricolage Grotesque", "Cairo", system-ui, sans-serif;
+}
+
+html[data-variant="bold"][dir="rtl"] {
+  --font-display: "Cairo", "Bricolage Grotesque", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A row of words that scrolls forever (Bold variant). The track holds its content twice. */
+.marquee-track {
+  --marquee-shift: -50%;
+  animation: marquee 40s linear infinite;
+}
+
+html[dir="rtl"] .marquee-track {
+  --marquee-shift: 50%;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(var(--marquee-shift));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .motion-spin {
+    animation: none;
+  }
+}
+
+/* Concept project pages: each brand sets these two variables on its frame (BrandFrame). */
+@utility font-brand {
+  font-family: var(--brand-display);
+}
