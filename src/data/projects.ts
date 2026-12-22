@@ -17,7 +17,7 @@ export const projects: ProjectStyle[] = [
   { id: 'clinic', background: '#f4f1ea', ink: '#123d2b', accent: '#123d2b', onAccent: '#f4f1ea', latinFont: 'Newsreader', arabicFont: 'Amiri' },
   { id: 'travel', background: '#fbf6ec', ink: '#0f3a33', accent: '#e2a53a', onAccent: '#0f3a33', latinFont: 'DM Serif Display', arabicFont: 'Amiri' },
   { id: 'listings', background: '#f5f4f0', ink: '#16181d', accent: '#2357e8', onAccent: '#ffffff', latinFont: 'Space Grotesk', arabicFont: 'Noto Kufi Arabic' },
-  { id: 'training', background: '#fffaf3', ink: '#14213d', accent: '#ff6b4a', onAccent: '#ffffff', latinFont: 'Bricolage Grotesque', arabicFont: 'Tajawal' },
+  { id: 'training', background: '#fffaf3', ink: '#14213d', accent: '#ff6b4a', onAccent: '#14213d', latinFont: 'Bricolage Grotesque', arabicFont: 'Tajawal' },
 ]
 
 export function projectStyle(id: ProjectId): ProjectStyle {

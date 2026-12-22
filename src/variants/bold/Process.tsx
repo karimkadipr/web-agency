@@ -7,8 +7,8 @@ export function Process() {
   const { t } = useLanguage()
 
   return (
-    <Section>
-      <SectionHeading title={t.process.title} />
+    <Section id="process">
+      <SectionHeading title={t.process.title} lead={t.process.lead} />
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {t.process.steps.map((step, index) => (
           <li key={step.title} className={`flex flex-col rounded-[2rem] border-2 border-ink p-6 ${candyAt(index)}`}>

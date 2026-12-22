@@ -7,6 +7,7 @@ import { Container, WhatsAppIcon } from '../../shared/ui'
 import { newTabProps } from '../../shared/format'
 import { useContactForm } from '../../shared/useContactForm'
 import { hardShadow } from './styles'
+import { DisplayTitle } from './ui'
 
 // A black block with the title huge, contact pills under it and the form on a cream card.
 export function Contact() {
@@ -17,9 +18,7 @@ export function Contact() {
       <div className="rounded-[2rem] bg-ink py-20 text-paper sm:rounded-[2.5rem] sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div>
-            <h2 className="font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.86] font-extrabold tracking-[-0.055em] rtl:leading-tight rtl:tracking-normal">
-              {t.contact.title}
-            </h2>
+            <DisplayTitle>{t.contact.title}</DisplayTitle>
             <p className="mt-6 max-w-md text-lg text-paper/70">{t.contact.lead}</p>
             <ContactPills />
           </div>

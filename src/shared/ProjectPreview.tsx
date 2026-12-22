@@ -10,7 +10,7 @@ export function ProjectPreview({ project }: { project: ProjectStyle }) {
   return (
     <div aria-hidden="true" className="overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-[0_1px_0_rgba(0,0,0,0.04)]">
       <BrowserBar />
-      <div className="flex aspect-[4/3] flex-col gap-3 p-5 sm:p-6" style={{ background: project.background, color: project.ink }}>
+      <div className="draw-when-near flex aspect-[4/3] flex-col gap-3 p-5 sm:p-6" style={{ background: project.background, color: project.ink }}>
         <PreviewNav name={text.name} font={font} accent={project.accent} />
         <div className="grid flex-1 grid-cols-[1.1fr_1fr] items-center gap-4">
           <div className="flex flex-col items-start gap-3">

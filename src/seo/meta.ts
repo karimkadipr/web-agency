@@ -2,7 +2,7 @@ import type { MetaDescriptor } from 'react-router'
 import { site } from '../config'
 import { projectStyle, type ProjectId } from '../data/projects'
 import { dictionaries } from '../i18n/language'
-import { defaultLanguage, languageCodes, languageFromPath, pathInLanguage, type Language } from '../routing/paths'
+import { defaultLanguage, homePath, languageCodes, languageFromPath, pathInLanguage, type Language } from '../routing/paths'
 import { defaultVariant, variants, type VariantId } from '../variants/registry'
 
 type PageMeta = {
@@ -17,13 +17,15 @@ type PageMeta = {
 // The home page in one design variant. Only the default variant is indexed; the others exist for comparing.
 export function portfolioMeta(pathname: string, variant: VariantId): MetaDescriptor[] {
   const t = dictionaries[languageFromPath(pathname)]
-  return pageMeta({
+  const isHomePage = variant === defaultVariant
+  const tags = pageMeta({
     pathname,
     title: `${site.brand} · ${t.meta.title}`,
     description: t.meta.description,
     themeColor: variants.find((item) => item.id === variant)?.paper ?? variants[0].paper,
-    indexable: variant === defaultVariant,
+    indexable: isHomePage,
   })
+  return isHomePage ? [...tags, businessData(languageFromPath(pathname))] : tags
 }
 
 // A concept page is a showcase for an invented business, so it stays out of search results.
@@ -54,6 +56,22 @@ function pageMeta(page: PageMeta): MetaDescriptor[] {
     ...languageAlternates(pathname),
     ...socialPreview(page, pathname),
   ]
+}
+
+// Tells search engines who we are: a web studio, where it works and in which languages.
+function businessData(language: Language): MetaDescriptor {
+  return {
+    'script:ld+json': {
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: site.brand,
+      description: dictionaries[language].meta.description,
+      url: absoluteUrl(homePath(language)),
+      image: absoluteUrl('/og-image.png'),
+      areaServed: { '@type': 'Country', name: 'Algeria' },
+      knowsLanguage: languageCodes,
+    },
+  }
 }
 
 // Tells search engines where the same page is in each language.

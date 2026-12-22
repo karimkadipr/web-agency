@@ -14,6 +14,7 @@ export function Packages() {
           <PackageCard key={offer.name} offer={offer} />
         ))}
       </div>
+      <IncludedEverywhere />
     </Section>
   )
 }
@@ -46,6 +47,25 @@ function PackageCard({ offer }: { offer: PackageOffer }) {
         {t.packages.cta}
       </ButtonLink>
     </article>
+  )
+}
+
+// What nobody has to ask for, whichever package they choose.
+function IncludedEverywhere() {
+  const { t } = useLanguage()
+
+  return (
+    <div className="mt-10 grid gap-5 rounded-[2rem] bg-ink p-7 text-paper sm:p-8 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-12">
+      <h3 className="font-display text-2xl font-extrabold tracking-[-0.03em] rtl:tracking-normal">{t.packages.includedTitle}</h3>
+      <ul className="grid gap-3 font-semibold sm:grid-cols-2 xl:grid-cols-4">
+        {t.packages.included.map((item) => (
+          <li key={item} className="flex gap-2.5">
+            <Asterisk className="mt-1 size-4 shrink-0 text-lime" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

@@ -2,20 +2,20 @@ import { site } from '../../config'
 import { useLanguage } from '../../i18n/language'
 import { whatsappLink } from '../../lib/whatsapp'
 import { LanguageSwitcher } from '../../shared/LanguageSwitcher'
-import { useSectionLinks } from '../../shared/links'
 import { Container, WhatsAppIcon } from '../../shared/ui'
 import { newTabProps } from '../../shared/format'
+import { usePageLinks } from './links'
 import { Asterisk } from './ui'
 
 export function Nav() {
   const { t } = useLanguage()
-  const links = useSectionLinks()
+  const links = usePageLinks()
 
   return (
     <header className="sticky top-0 z-20 bg-paper/90 backdrop-blur">
       <Container className="flex h-18 items-center justify-between gap-4">
         <Wordmark />
-        <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] font-semibold md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-[15px] font-semibold whitespace-nowrap lg:flex">
           {links.map((link) => (
             <a key={link.href} href={link.href} className="decoration-accent decoration-[3px] underline-offset-6 hover:underline">
               {link.label}

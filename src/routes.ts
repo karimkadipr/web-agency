@@ -12,9 +12,9 @@ export default [
 function languageRoutes(language: Language) {
   const projects = Object.entries(projectSlugs) as [ProjectId, string][]
   return [
-    route(variantPath(language, 'editorial'), 'routes/home.editorial.tsx', { id: `${language}/home` }),
+    route(variantPath(language, 'bold'), 'routes/home.bold.tsx', { id: `${language}/home` }),
+    route(variantPath(language, 'editorial'), 'routes/home.editorial.tsx', { id: `${language}/design/editorial` }),
     route(variantPath(language, 'studio'), 'routes/home.studio.tsx', { id: `${language}/design/studio` }),
-    route(variantPath(language, 'bold'), 'routes/home.bold.tsx', { id: `${language}/design/bold` }),
     ...projects.map(([id, slug]) => route(projectPath(language, id), `routes/work.${slug}.tsx`, { id: `${language}/work/${slug}` })),
   ]
 }

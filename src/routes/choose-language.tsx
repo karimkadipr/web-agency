@@ -1,8 +1,11 @@
 import { Link, type MetaFunction } from 'react-router'
 import { site } from '../config'
 import { languages } from '../i18n/language'
+import type { PageHandle } from '../routing/page'
 import { defaultLanguage, homePath } from '../routing/paths'
 import { absoluteUrl } from '../seo/meta'
+
+export const handle: PageHandle = { variant: 'bold' }
 
 // "/" has no language of its own. On Vercel it redirects by the browser's language (vercel.json);
 // on any other host this page forwards to the default language, with links in case it doesn't.

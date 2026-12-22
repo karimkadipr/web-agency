@@ -1,13 +1,18 @@
 import { Contact } from './Contact'
+import { Faq } from './Faq'
 import { Footer } from './Footer'
 import { Hero } from './Hero'
 import { Nav } from './Nav'
 import { Packages } from './Packages'
 import { Process } from './Process'
 import { Services } from './Services'
+import { Support } from './Support'
+import { Why } from './Why'
 import { Work } from './Work'
 
-// Variant 3. Bold colour: an orange hero block, candy colours, heavy grotesk and hard shadows
+// The agency's home page. It answers a visitor's questions in order: what is it, why you, show me,
+// what can I get, how does it go, what happens after, how much, and what if.
+// Bold colour: an orange hero block, candy colours, heavy grotesk and hard shadows
 // (Locomotive, Contra, COLLINS on Mobbin).
 export default function BoldPage() {
   return (
@@ -15,10 +20,13 @@ export default function BoldPage() {
       <Nav />
       <main>
         <Hero />
+        <Why />
         <Work />
-        <Process />
         <Services />
+        <Process />
+        <Support />
         <Packages />
+        <Faq />
         <Contact />
       </main>
       <Footer />

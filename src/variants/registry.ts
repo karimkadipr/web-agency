@@ -13,7 +13,7 @@ export const variants: Variant[] = [
   { id: 'bold', label: 'Bold', paper: '#fff8ee' },
 ]
 
-export const defaultVariant: VariantId = 'editorial'
+export const defaultVariant: VariantId = 'bold'
 
 export function isVariantId(value: string | null): value is VariantId {
   return variants.some((variant) => variant.id === value)

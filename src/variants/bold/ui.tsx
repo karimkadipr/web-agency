@@ -13,14 +13,23 @@ export function Section({ id, children, className = '' }: { id?: string; childre
   )
 }
 
-export function SectionHeading({ title, lead }: { title: string; lead?: string }) {
+export function SectionHeading({ title, lead, className = 'mb-12 sm:mb-16' }: { title: string; lead?: string; className?: string }) {
   return (
-    <header className="mb-12 max-w-3xl sm:mb-16">
-      <h2 className="font-display text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em] rtl:leading-tight rtl:tracking-normal">
+    <header className={`max-w-3xl ${className}`}>
+      <h2 className="font-display text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em] text-balance rtl:leading-tight rtl:tracking-normal">
         {title}
       </h2>
       {lead && <p className="mt-5 max-w-2xl text-lg text-muted">{lead}</p>}
     </header>
+  )
+}
+
+// The largest section title, for the full-width colour blocks.
+export function DisplayTitle({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="font-display text-[clamp(3rem,7vw,6rem)] leading-[0.88] font-extrabold tracking-[-0.045em] text-balance rtl:leading-tight rtl:tracking-normal">
+      {children}
+    </h2>
   )
 }
 

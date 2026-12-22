@@ -3,18 +3,47 @@ import type { Dictionary } from './fr'
 export const en: Dictionary = {
   meta: {
     title: 'Web studio in Algeria',
-    description: 'Landing pages, business websites and online shops for Algerian shops and small businesses. In Arabic and French, built for phones.',
+    description: 'Landing pages, business websites and online shops for Algerian shops and small businesses. In Arabic and French: careful design, fast pages, ready for Google, with support after launch.',
   },
-  nav: { work: 'Work', services: 'Services', packages: 'Packages', contact: 'Contact', whatsapp: 'WhatsApp', language: 'Language' },
+  nav: { why: 'Why us', work: 'Work', services: 'Services', packages: 'Packages', faq: 'Questions', contact: 'Contact', whatsapp: 'WhatsApp', language: 'Language' },
   hero: {
     eyebrow: 'Web studio · Algeria',
     title: 'Websites that bring in customers.',
-    lead: 'We build landing pages, business websites and online shops for Algerian shops and small businesses. Made for phones, in Arabic and French, with WhatsApp at the centre.',
+    lead: 'Landing pages, business websites and online shops for Algerian businesses. Carefully designed, fast on phones, delivered quickly, and looked after once they’re online.',
     primary: 'Chat on WhatsApp',
     secondary: 'See our work',
   },
+  promises: ['Careful design', 'Fast on phones', 'Ready for Google', 'Quick delivery', 'Support after launch'],
+  why: {
+    title: 'Beautiful, fast, ready for Google.',
+    lead: 'Your site has to be found, open quickly and make people want to buy. We work on all three, on every project.',
+    design: {
+      name: 'Design',
+      title: 'A site that looks like you.',
+      text: 'A clinic should not look like a pastry shop. We choose the colours, the type and the layout for your business and your customers.',
+      points: ['Designed for your business', 'Clear on a small screen', 'You approve it before we build'],
+    },
+    performance: {
+      name: 'Performance',
+      title: 'It opens before they give up.',
+      text: 'Your customers are on their phones, often on mobile data. We keep pages light so they open quickly.',
+      points: ['Light pages, no pile of plugins', 'Images sized for phones', 'Built for mobile data'],
+      test: 'Test this page on PageSpeed',
+      testNote: 'Don’t take our word for it: Google’s free tool measures this very page.',
+    },
+    seo: {
+      name: 'SEO',
+      title: 'Google understands what you do.',
+      text: 'Each page tells Google your trade, your city and your languages, so it can show you to people who are searching.',
+      points: ['Titles and descriptions written for search', 'Arabic and French versions properly declared', 'A clean preview when shared on WhatsApp'],
+      example: 'Example',
+      query: 'dentist algiers',
+    },
+    delivery: { title: 'Delivered fast.', text: 'You get a delivery date with your quote, and you follow the progress on WhatsApp.', link: 'See the steps' },
+    support: { title: 'Still here afterwards.', text: 'A problem once the site is online? Write to us. We built it, so we fix it.', link: 'See how support works' },
+  },
   work: {
-    title: 'Work',
+    title: 'Picture yours.',
     lead: 'Six concept projects, one for each trade we serve most. Each shows how customers order, book or sign up from the page.',
     concept: 'Concept project',
     open: 'View the page',
@@ -72,7 +101,8 @@ export const en: Dictionary = {
     },
   },
   process: {
-    title: 'How it works',
+    title: 'From hello to online.',
+    lead: 'Four steps, and you always know where your site stands.',
     steps: [
       { title: 'We talk', text: 'A call or a WhatsApp message to understand your business and your customers.' },
       { title: 'The design', text: 'You see the page and approve it before any code is written.' },
@@ -80,8 +110,24 @@ export const en: Dictionary = {
       { title: 'Going live', text: 'Domain and hosting, and we stay around for changes.' },
     ],
   },
+  support: {
+    title: 'Once it’s online, we stay.',
+    lead: 'Delivery is not the end. If something goes wrong with your site, sorting it out is our job, not yours.',
+    items: [
+      { title: 'Something isn’t working?', text: 'Tell us what you see. We find the cause and fix it.' },
+      { title: 'Something to change?', text: 'New prices, new hours, new photos: send them on WhatsApp.' },
+      { title: 'A question?', text: 'You talk to the people who built your site.' },
+    ],
+    chatLabel: 'Example conversation',
+    chat: [
+      { from: 'client', text: 'Hello, the order form won’t open on my phone.' },
+      { from: 'studio', text: 'Hello! Thanks for telling us, we’re on it.' },
+      { from: 'studio', text: 'It’s fixed. Can you try again?' },
+      { from: 'client', text: 'It works, thank you!' },
+    ],
+  },
   services: {
-    title: 'What we do',
+    title: 'What we do.',
     items: [
       { name: 'Landing pages', text: 'One page for an offer, a Facebook campaign or a product.' },
       { name: 'Cash-on-delivery shops', text: 'An order form with wilaya and commune, ready for your couriers.' },
@@ -91,8 +137,8 @@ export const en: Dictionary = {
     ],
   },
   packages: {
-    title: 'Packages',
-    lead: 'Clear prices to get started. Every project starts with a free quote.',
+    title: 'Clear prices.',
+    lead: 'A starting point for each need. Every project starts with a free quote.',
     from: 'From',
     quote: 'On quote',
     currency: 'DA',
@@ -102,7 +148,21 @@ export const en: Dictionary = {
     items: [
       { name: 'Landing page', text: 'One page to sell a product or an offer.', features: ['One page, in Arabic and French', 'Order or contact form', 'WhatsApp button', 'Going live included'] },
       { name: 'Business website', text: 'To present your shop, clinic or agency.', features: ['Up to 5 pages', 'Arabic and French', 'Google Maps and opening hours', 'Customer reviews', 'Going live included'] },
-      { name: 'Custom', text: 'A shop, bookings or an application.', features: ['A study of your needs', 'Custom features', 'Dashboard', 'Support after launch'] },
+      { name: 'Custom', text: 'A shop, bookings or an application.', features: ['A study of your needs', 'Custom features', 'Dashboard', 'Going live included'] },
+    ],
+    includedTitle: 'In every package',
+    included: ['A design made for you', 'Fast pages on phones', 'Ready for Google', 'Support after launch'],
+  },
+  faq: {
+    title: 'Good questions.',
+    lead: 'Yours isn’t here? Ask us on WhatsApp.',
+    items: [
+      { question: 'How long does it take?', answer: 'It depends on the number of pages and features: a landing page is quicker than a shop. You get the delivery date with your quote, before you commit.' },
+      { question: 'What do you need from me?', answer: 'A message about your business is enough to start. Then your logo if you have one, your photos, your prices and your contact details.' },
+      { question: 'Will I see the site before it is built?', answer: 'Yes. We show you the design first, and we only start building once you have approved it.' },
+      { question: 'What if there is a problem after delivery?', answer: 'Write to us on WhatsApp and we fix it. Support after launch comes with every package.' },
+      { question: 'Will I be first on Google?', answer: 'Nobody can honestly promise that. We do what depends on the site: a fast page, clear content and clean code that Google can read. Your ranking then depends on your competitors and your reputation.' },
+      { question: 'How much does it cost?', answer: 'The starting prices are above. For your own project, the quote is free.' },
     ],
   },
   contact: {

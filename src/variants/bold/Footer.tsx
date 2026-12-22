@@ -1,8 +1,9 @@
 import { site } from '../../config'
 import { useLanguage } from '../../i18n/language'
-import { useContactLinks, useSectionLinks, type Link } from '../../shared/links'
+import { useContactLinks, type Link } from '../../shared/links'
 import { Container } from '../../shared/ui'
 import { useCurrentYear } from '../../shared/year'
+import { usePageLinks } from './links'
 import { Wordmark } from './Nav'
 
 export function Footer() {
@@ -10,14 +11,14 @@ export function Footer() {
   const year = useCurrentYear()
 
   return (
-    <footer className="pt-20 pb-24">
+    <footer className="pt-20 pb-12">
       <Container>
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
           <div>
             <Wordmark className="text-[clamp(3.5rem,11vw,8rem)] leading-none" />
             <p className="mt-4 max-w-sm text-muted">{t.footer.tagline}</p>
           </div>
-          <FooterColumn title={t.footer.pages} links={useSectionLinks()} />
+          <FooterColumn title={t.footer.pages} links={usePageLinks()} />
           <FooterColumn title={t.footer.contact} links={useContactLinks()} />
         </div>
         <p className="mt-16 border-t-2 border-ink pt-5 text-sm font-semibold">
