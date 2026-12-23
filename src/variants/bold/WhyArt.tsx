@@ -1,5 +1,6 @@
 import { projectStyle, type ProjectId } from '../../data/projects'
 import { useLanguage } from '../../i18n/language'
+import { SearchIcon } from './WhyIcons'
 
 // The drawings inside the "Why us" panels.
 
@@ -70,8 +71,8 @@ export function SearchResult() {
 
   return (
     <div className="rounded-2xl border-2 border-ink bg-card p-5">
-      <div className="flex min-h-11 items-center gap-3 rounded-full border-2 border-ink px-4 font-semibold">
-        <SearchIcon />
+      <div className="flex min-h-11 items-center gap-3 rounded-full border-2 border-ink px-4 py-1.5 leading-tight font-semibold">
+        <SearchIcon className="size-4 shrink-0" />
         {t.why.seo.query}
       </div>
       <div className="mt-5 px-1">
@@ -84,14 +85,5 @@ export function SearchResult() {
         <p className="mt-1 text-[15px] text-ink/75">{clinic.summary}</p>
       </div>
     </div>
-  )
-}
-
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="size-4 shrink-0">
-      <circle cx="7" cy="7" r="4.5" />
-      <path d="m10.5 10.5 3.5 3.5" />
-    </svg>
   )
 }

@@ -15,7 +15,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="px-3">
-      <div className="rounded-[2rem] bg-ink py-20 text-paper sm:rounded-[2.5rem] sm:py-28">
+      <div className="rounded-[2rem] bg-ink py-14 text-paper sm:rounded-[2.5rem] sm:py-24">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div>
             <DisplayTitle>{t.contact.title}</DisplayTitle>

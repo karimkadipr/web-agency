@@ -7,13 +7,13 @@ import { hardShadow } from './styles'
 
 export function Section({ id, children, className = '' }: { id?: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} className={`py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`py-14 sm:py-24 ${className}`}>
       <Container>{children}</Container>
     </section>
   )
 }
 
-export function SectionHeading({ title, lead, className = 'mb-12 sm:mb-16' }: { title: string; lead?: string; className?: string }) {
+export function SectionHeading({ title, lead, className = 'mb-8 sm:mb-12' }: { title: string; lead?: string; className?: string }) {
   return (
     <header className={`max-w-3xl ${className}`}>
       <h2 className="font-display text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em] text-balance rtl:leading-tight rtl:tracking-normal">

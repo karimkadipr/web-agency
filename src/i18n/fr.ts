@@ -10,7 +10,7 @@ type ProjectText = {
 }
 
 type Step = { title: string; text: string }
-type Quality = { name: string; title: string; text: string; points: string[] }
+type Quality = { name: string; title: string; points: string[] }
 type LinkedReason = { title: string; text: string; link: string }
 type ChatMessage = { from: 'client' | 'studio'; text: string }
 type Question = { question: string; answer: string }
@@ -24,17 +24,16 @@ export type Dictionary = {
   promises: string[]
   why: {
     title: string
-    lead: string
     design: Quality
-    performance: Quality & { test: string; testNote: string }
+    performance: Quality & { test: string }
     seo: Quality & { example: string; query: string }
     delivery: LinkedReason
     support: LinkedReason
   }
   work: { title: string; lead: string; concept: string; open: string; back: string; madeBy: string }
   projects: Record<ProjectId, ProjectText>
-  process: { title: string; lead: string; steps: Step[] }
-  support: { title: string; lead: string; items: Step[]; chatLabel: string; chat: ChatMessage[] }
+  process: { title: string; steps: Step[] }
+  support: { title: string; items: Step[]; chatLabel: string; chat: ChatMessage[] }
   services: { title: string; items: Service[] }
   packages: {
     title: string
@@ -82,42 +81,37 @@ export const fr: Dictionary = {
   hero: {
     eyebrow: 'Studio web · Algérie',
     title: 'Des sites qui font venir des clients.',
-    lead: 'Landing pages, sites vitrines et boutiques en ligne pour les entreprises algériennes. Un design soigné, des pages rapides, une livraison rapide et un vrai suivi une fois en ligne.',
+    lead: 'Landing pages, sites vitrines et boutiques en ligne pour les entreprises algériennes.',
     primary: 'Discuter sur WhatsApp',
     secondary: 'Voir nos travaux',
   },
   promises: ['Design soigné', 'Rapide sur téléphone', 'Prêt pour Google', 'Livraison rapide', 'Suivi après la mise en ligne'],
   why: {
-    title: 'Beau, rapide, prêt pour Google.',
-    lead: 'Votre site doit être trouvé, s’ouvrir vite et donner envie d’acheter. Nous travaillons les trois, sur chaque projet.',
+    title: 'Pourquoi nous choisir ?',
     design: {
       name: 'Design',
       title: 'Un site qui vous ressemble.',
-      text: 'Un cabinet dentaire ne doit pas ressembler à une pâtisserie. Nous choisissons les couleurs, la typographie et la mise en page pour votre activité et vos clients.',
-      points: ['Dessiné pour votre activité', 'Clair sur un petit écran', 'Validé par vous avant le développement'],
+      points: ['Dessiné pour votre activité', 'Clair sur téléphone', 'Validé par vous'],
     },
     performance: {
       name: 'Performance',
       title: 'Il s’ouvre avant qu’on parte.',
-      text: 'Vos clients sont sur leur téléphone, souvent en 4G. Nous gardons des pages légères pour qu’elles s’ouvrent vite.',
-      points: ['Des pages légères, sans pile de plugins', 'Des images à la taille du téléphone', 'Pensé pour la connexion mobile'],
-      test: 'Tester cette page sur PageSpeed',
-      testNote: 'Ne nous croyez pas sur parole : l’outil gratuit de Google mesure cette page même.',
+      points: ['Pages légères', 'Images optimisées', 'Pensé pour la 4G'],
+      test: 'Tester notre vitesse',
     },
     seo: {
       name: 'SEO',
       title: 'Google comprend ce que vous faites.',
-      text: 'Chaque page indique à Google votre métier, votre ville et vos langues, pour qu’il puisse vous montrer à ceux qui cherchent.',
-      points: ['Titres et descriptions écrits pour la recherche', 'Versions arabe et française bien déclarées', 'Un bel aperçu quand on partage sur WhatsApp'],
+      points: ['Votre métier et votre ville', 'Arabe et français', 'Bel aperçu sur WhatsApp'],
       example: 'Exemple',
       query: 'dentiste alger',
     },
-    delivery: { title: 'Livré vite.', text: 'Vous recevez une date de livraison avec votre devis, et vous suivez l’avancement sur WhatsApp.', link: 'Voir les étapes' },
-    support: { title: 'Toujours là après.', text: 'Un problème une fois le site en ligne ? Écrivez-nous. Nous l’avons construit, nous le réparons.', link: 'Voir le suivi' },
+    delivery: { title: 'Livré vite.', text: 'La date est fixée dès le devis.', link: 'Voir les étapes' },
+    support: { title: 'Toujours là après.', text: 'Un problème ? On le répare.', link: 'Voir le suivi' },
   },
   work: {
     title: 'Imaginez le vôtre.',
-    lead: 'Six projets concept, un pour chaque métier que nous servons le plus. Chacun montre comment on commande, réserve ou s’inscrit depuis la page.',
+    lead: 'Six projets concept, un par métier.',
     concept: 'Projet concept',
     open: 'Voir la page',
     back: 'Retour aux travaux',
@@ -175,26 +169,23 @@ export const fr: Dictionary = {
   },
   process: {
     title: 'Du premier message à la mise en ligne.',
-    lead: 'Quatre étapes, et vous savez toujours où en est votre site.',
     steps: [
-      { title: 'On en parle', text: 'Un appel ou un message WhatsApp pour comprendre votre activité et vos clients.' },
-      { title: 'La maquette', text: 'Vous voyez la page et vous la validez avant la moindre ligne de code.' },
-      { title: 'Le développement', text: 'Un site rapide sur téléphone, en arabe et en français.' },
-      { title: 'La mise en ligne', text: 'Nom de domaine et hébergement, et nous restons là pour les modifications.' },
+      { title: 'On en parle', text: 'Un appel ou un message.' },
+      { title: 'La maquette', text: 'Vous voyez, vous validez.' },
+      { title: 'Le développement', text: 'Nous construisons le site.' },
+      { title: 'La mise en ligne', text: 'Domaine, hébergement, c’est en ligne.' },
     ],
   },
   support: {
     title: 'Une fois en ligne, on reste.',
-    lead: 'La livraison n’est pas la fin. Si quelque chose ne va pas sur votre site, c’est à nous de le régler, pas à vous.',
     items: [
-      { title: 'Quelque chose ne marche pas ?', text: 'Dites-nous ce que vous voyez. Nous trouvons la cause et nous la corrigeons.' },
-      { title: 'Quelque chose à changer ?', text: 'Nouveaux prix, nouveaux horaires, nouvelles photos : envoyez-les sur WhatsApp.' },
-      { title: 'Une question ?', text: 'Vous parlez à ceux qui ont construit votre site.' },
+      { title: 'Une panne ?', text: 'On la répare.' },
+      { title: 'Un prix à changer ?', text: 'Envoyez-le sur WhatsApp.' },
+      { title: 'Une question ?', text: 'On vous répond directement.' },
     ],
     chatLabel: 'Exemple de conversation',
     chat: [
-      { from: 'client', text: 'Bonjour, le formulaire de commande ne s’ouvre pas sur mon téléphone.' },
-      { from: 'studio', text: 'Bonjour ! Merci de nous prévenir, on regarde.' },
+      { from: 'client', text: 'Bonjour, le formulaire ne s’ouvre pas.' },
       { from: 'studio', text: 'C’est corrigé. Vous pouvez réessayer ?' },
       { from: 'client', text: 'Ça marche, merci !' },
     ],
@@ -202,16 +193,16 @@ export const fr: Dictionary = {
   services: {
     title: 'Ce que nous faisons.',
     items: [
-      { name: 'Landing pages', text: 'Une page pour une offre, une campagne Facebook ou un produit.' },
-      { name: 'Boutiques avec paiement à la livraison', text: 'Un formulaire de commande avec wilaya et commune, prêt pour vos livreurs.' },
-      { name: 'Sites vitrines', text: 'Restaurants, cabinets, agences, écoles : votre activité présentée clairement.' },
-      { name: 'Réservations et rendez-vous', text: 'Vos clients réservent en ligne, vous recevez la demande sur WhatsApp.' },
-      { name: 'Applications sur mesure', text: 'Outils de gestion et SaaS, quand une page ne suffit plus.' },
+      { name: 'Landing pages', text: 'Une page, une offre.' },
+      { name: 'Boutiques avec paiement à la livraison', text: 'Commande par wilaya et commune.' },
+      { name: 'Sites vitrines', text: 'Votre activité, bien présentée.' },
+      { name: 'Réservations et rendez-vous', text: 'La demande arrive sur WhatsApp.' },
+      { name: 'Applications sur mesure', text: 'Outils de gestion et SaaS.' },
     ],
   },
   packages: {
     title: 'Des prix clairs.',
-    lead: 'Un point de départ pour chaque besoin. Chaque projet commence par un devis gratuit.',
+    lead: 'Le devis est toujours gratuit.',
     from: 'À partir de',
     quote: 'Sur devis',
     currency: 'DA',
@@ -219,28 +210,26 @@ export const fr: Dictionary = {
     cta: 'Choisir cette offre',
     message: 'Bonjour, je suis intéressé par l’offre',
     items: [
-      { name: 'Landing page', text: 'Une page pour vendre un produit ou une offre.', features: ['Une page, en arabe et en français', 'Formulaire de commande ou de contact', 'Bouton WhatsApp', 'Mise en ligne incluse'] },
-      { name: 'Site vitrine', text: 'Pour présenter votre commerce, votre cabinet ou votre agence.', features: ['Jusqu’à 5 pages', 'Arabe et français', 'Carte Google Maps et horaires', 'Avis clients', 'Mise en ligne incluse'] },
-      { name: 'Sur mesure', text: 'Boutique, réservations ou application.', features: ['Étude de votre besoin', 'Fonctions sur mesure', 'Tableau de bord', 'Mise en ligne incluse'] },
+      { name: 'Landing page', text: 'Pour vendre un produit ou une offre.', features: ['Une page', 'Arabe et français', 'Formulaire et bouton WhatsApp'] },
+      { name: 'Site vitrine', text: 'Pour présenter votre activité.', features: ['Jusqu’à 5 pages', 'Arabe et français', 'Carte, horaires et avis clients'] },
+      { name: 'Sur mesure', text: 'Boutique, réservations ou application.', features: ['Étude de votre besoin', 'Fonctions sur mesure', 'Tableau de bord'] },
     ],
     includedTitle: 'Dans chaque offre',
-    included: ['Un design fait pour vous', 'Des pages rapides sur téléphone', 'Prêt pour Google', 'Suivi après la mise en ligne'],
+    included: ['Design fait pour vous', 'Rapide et prêt pour Google', 'Mise en ligne', 'Suivi après livraison'],
   },
   faq: {
     title: 'Bonnes questions.',
     lead: 'La vôtre n’est pas là ? Posez-la sur WhatsApp.',
     items: [
-      { question: 'Combien de temps faut-il ?', answer: 'Cela dépend du nombre de pages et de fonctions : une landing page va plus vite qu’une boutique. Vous recevez la date de livraison avec le devis, avant de vous engager.' },
-      { question: 'De quoi avez-vous besoin ?', answer: 'Un message sur votre activité suffit pour commencer. Ensuite, votre logo si vous en avez un, vos photos, vos prix et vos coordonnées.' },
-      { question: 'Est-ce que je vois le site avant sa création ?', answer: 'Oui. Nous vous montrons d’abord la maquette, et le développement ne commence qu’après votre accord.' },
-      { question: 'Et s’il y a un problème après la livraison ?', answer: 'Écrivez-nous sur WhatsApp et nous le corrigeons. Le suivi après la mise en ligne est compris dans chaque offre.' },
-      { question: 'Est-ce que je serai premier sur Google ?', answer: 'Personne ne peut le promettre honnêtement. Nous faisons ce qui dépend du site : une page rapide, un contenu clair et un code propre que Google sait lire. Votre position dépend ensuite de vos concurrents et de votre réputation.' },
-      { question: 'Combien ça coûte ?', answer: 'Les prix de départ sont affichés plus haut. Pour votre projet, le devis est gratuit.' },
+      { question: 'Combien de temps faut-il ?', answer: 'Cela dépend du projet. Vous avez la date avec le devis, avant de vous engager.' },
+      { question: 'De quoi avez-vous besoin ?', answer: 'Un message suffit pour commencer. Ensuite : logo, photos, prix et coordonnées.' },
+      { question: 'Et s’il y a un problème après la livraison ?', answer: 'Écrivez-nous, on le corrige. C’est compris dans chaque offre.' },
+      { question: 'Est-ce que je serai premier sur Google ?', answer: 'Personne ne peut le promettre. Nous vous donnons un site rapide et clair, que Google lit bien.' },
     ],
   },
   contact: {
     title: 'Parlons de votre projet.',
-    lead: 'Envoyez-nous quelques mots. Le formulaire ouvre WhatsApp avec votre message déjà rédigé.',
+    lead: 'Trois champs, et votre message est prêt sur WhatsApp.',
     direct: 'Nous joindre',
     whatsapp: 'WhatsApp',
     phone: 'Téléphone',

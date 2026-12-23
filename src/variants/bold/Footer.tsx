@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <footer className="pt-20 pb-12">
       <Container>
-        <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[2fr_1fr_1fr]">
           <div>
             <Wordmark className="text-[clamp(3.5rem,11vw,8rem)] leading-none" />
             <p className="mt-4 max-w-sm text-muted">{t.footer.tagline}</p>

@@ -8,13 +8,15 @@ export function Process() {
 
   return (
     <Section id="process">
-      <SectionHeading title={t.process.title} lead={t.process.lead} />
+      <SectionHeading title={t.process.title} />
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {t.process.steps.map((step, index) => (
-          <li key={step.title} className={`flex flex-col rounded-[2rem] border-2 border-ink p-6 ${candyAt(index)}`}>
-            <span className="font-display text-8xl leading-[0.8] font-extrabold tracking-[-0.06em]">{index + 1}</span>
-            <h3 className="mt-10 text-xl font-bold">{step.title}</h3>
-            <p className="mt-2 text-ink/75">{step.text}</p>
+          <li key={step.title} className={`flex items-center gap-6 rounded-[2rem] border-2 border-ink p-6 sm:block ${candyAt(index)}`}>
+            <span className="w-12 shrink-0 font-display text-7xl leading-[0.8] font-extrabold tracking-[-0.06em] sm:text-8xl">{index + 1}</span>
+            <div className="sm:mt-10">
+              <h3 className="text-2xl font-extrabold">{step.title}</h3>
+              <p className="mt-1 text-ink/75">{step.text}</p>
+            </div>
           </li>
         ))}
       </ol>

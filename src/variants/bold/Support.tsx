@@ -9,11 +9,10 @@ export function Support() {
 
   return (
     <section id="support" className="px-3">
-      <div className="rounded-[2rem] bg-accent py-20 sm:rounded-[2.5rem] sm:py-28">
+      <div className="rounded-[2rem] bg-accent py-14 sm:rounded-[2.5rem] sm:py-24">
         <Container className="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <DisplayTitle>{t.support.title}</DisplayTitle>
-            <p className="mt-6 max-w-lg text-lg font-medium text-pretty sm:text-xl">{t.support.lead}</p>
             <SupportList />
             <ButtonLink href={whatsappLink()} external className="mt-10">
               <WhatsAppIcon />
@@ -33,9 +32,9 @@ function SupportList() {
   return (
     <dl className="mt-10 border-b-2 border-ink">
       {t.support.items.map((item) => (
-        <div key={item.title} className="border-t-2 border-ink py-4">
-          <dt className="text-lg font-extrabold">{item.title}</dt>
-          <dd className="mt-1 font-medium">{item.text}</dd>
+        <div key={item.title} className="border-t-2 border-ink py-4 text-lg sm:flex sm:justify-between sm:gap-6 sm:text-xl">
+          <dt className="font-extrabold">{item.title}</dt>
+          <dd className="font-medium">{item.text}</dd>
         </div>
       ))}
     </dl>
