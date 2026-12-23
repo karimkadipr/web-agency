@@ -1,6 +1,6 @@
 import type { LinkDescriptor } from 'react-router'
-import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url'
-import cairoArabic from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url'
+import bricolageLatin from './fonts/bricolage-grotesque.woff2?url'
+import cairoArabic from './fonts/cairo.woff2?url'
 import type { Language } from './routing/paths'
 
 // The home page's headline font, fetched early so the title doesn't change shape while the page opens.

@@ -74,14 +74,14 @@ export type Dictionary = {
 
 export const fr: Dictionary = {
   meta: {
-    title: 'Studio web en Algérie',
-    description: 'Landing pages, sites vitrines et boutiques en ligne pour les commerces et PME algériens. En arabe et en français : design soigné, pages rapides, prêtes pour Google, avec suivi après la mise en ligne.',
+    title: 'Création de site web en Algérie',
+    description: 'Création de sites vitrines, landing pages et boutiques en ligne en Algérie. En français et en arabe, rapides et prêts pour Google. Devis gratuit.',
   },
   nav: { why: 'Pourquoi nous', work: 'Travaux', services: 'Services', packages: 'Offres', faq: 'Questions', contact: 'Contact', whatsapp: 'WhatsApp', language: 'Langue' },
   hero: {
     eyebrow: 'Studio web · Algérie',
     title: 'Des sites qui font venir des clients.',
-    lead: 'Landing pages, sites vitrines et boutiques en ligne pour les entreprises algériennes.',
+    lead: 'Création de sites web en Algérie : landing pages, sites vitrines et boutiques en ligne.',
     primary: 'Discuter sur WhatsApp',
     secondary: 'Voir nos travaux',
   },
@@ -191,7 +191,7 @@ export const fr: Dictionary = {
     ],
   },
   services: {
-    title: 'Ce que nous faisons.',
+    title: 'Nous créons votre site web.',
     items: [
       { name: 'Landing pages', text: 'Une page, une offre.' },
       { name: 'Boutiques avec paiement à la livraison', text: 'Commande par wilaya et commune.' },
@@ -221,6 +221,7 @@ export const fr: Dictionary = {
     title: 'Bonnes questions.',
     lead: 'La vôtre n’est pas là ? Posez-la sur WhatsApp.',
     items: [
+      { question: 'Combien coûte un site web en Algérie ?', answer: 'Cela dépend de ce qu’il vous faut. Nos prix de départ sont juste au-dessus, et le devis est gratuit.' },
       { question: 'Combien de temps faut-il ?', answer: 'Cela dépend du projet. Vous avez la date avec le devis, avant de vous engager.' },
       { question: 'De quoi avez-vous besoin ?', answer: 'Un message suffit pour commencer. Ensuite : logo, photos, prix et coordonnées.' },
       { question: 'Et s’il y a un problème après la livraison ?', answer: 'Écrivez-nous, on le corrige. C’est compris dans chaque offre.' },

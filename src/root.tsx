@@ -4,14 +4,17 @@ import { projectStyle } from './data/projects'
 import { headlineFont } from './fonts'
 import { isRtlLanguage } from './i18n/language'
 import { LanguageProvider } from './i18n/LanguageProvider'
+import { pageStyles, pageStylesId } from './pageStyles'
 import { usePageHandle } from './routing/page'
 import { defaultLanguage, languageFromPath } from './routing/paths'
 import { NotFound } from './shared/NotFound'
 import { defaultVariant } from './variants/registry'
-import './index.css'
 
 export const links: LinksFunction = () => [
+  // Google Search shows the PNG; browsers prefer the SVG.
+  { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96.png' },
   { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+  { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
 ]
 
 // The HTML document around every page. Its language, direction, variant and background come from the route.
@@ -28,6 +31,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {page.variant === defaultVariant && <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={headlineFont(language)} />}
         <Meta />
+        <style id={pageStylesId} dangerouslySetInnerHTML={{ __html: pageStyles }} />
         <Links />
       </head>
       {/* The body colour shows when a page is pulled past its ends on a phone. */}

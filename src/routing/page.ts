@@ -1,12 +1,14 @@
 import { useLocation, useMatches } from 'react-router'
 import type { ProjectId } from '../data/projects'
+import type { ServiceId } from '../data/services'
 import { useBrowserValue } from '../shared/useBrowserValue'
 import { defaultVariant, isVariantId, type VariantId } from '../variants/registry'
 
-// What a route tells the document around it: which design variant or concept project it shows.
+// What a route tells the document around it: which design variant, concept project or service it shows.
 export type PageHandle = {
   variant?: VariantId
   project?: ProjectId
+  service?: ServiceId
   // The not-found page is shared by every address, so it can't take its language from the path.
   notFound?: boolean
 }

@@ -17,17 +17,25 @@ export function Faq() {
             {t.hero.primary}
           </ButtonLink>
         </div>
-        <div className="border-b-2 border-ink">
-          {t.faq.items.map((item) => (
-            <Question key={item.question} {...item} />
-          ))}
-        </div>
+        <QuestionList items={t.faq.items} />
       </div>
     </Section>
   )
 }
 
-function Question({ question, answer }: { question: string; answer: string }) {
+type QuestionText = { question: string; answer: string }
+
+export function QuestionList({ items }: { items: QuestionText[] }) {
+  return (
+    <div className="border-b-2 border-ink">
+      {items.map((item) => (
+        <Question key={item.question} {...item} />
+      ))}
+    </div>
+  )
+}
+
+function Question({ question, answer }: QuestionText) {
   return (
     <details name="faq" className="group border-t-2 border-ink">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-bold sm:text-xl [&::-webkit-details-marker]:hidden">

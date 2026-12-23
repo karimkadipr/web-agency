@@ -51,7 +51,7 @@ function PackageCard({ offer }: { offer: PackageOffer }) {
 }
 
 // What nobody has to ask for, whichever package they choose.
-function IncludedEverywhere() {
+export function IncludedEverywhere() {
   const { t } = useLanguage()
 
   return (
@@ -69,11 +69,11 @@ function IncludedEverywhere() {
   )
 }
 
-function PriceLine({ price }: { price: number | null }) {
+export function PriceLine({ price, className = 'mt-8' }: { price: number | null; className?: string }) {
   const { t, language } = useLanguage()
 
   return (
-    <div className="mt-8">
+    <div className={className}>
       {price !== null && <p className="text-sm font-bold">{t.packages.from}</p>}
       <p className="mt-1 font-display text-5xl leading-none font-extrabold tracking-[-0.05em] rtl:tracking-normal">
         {price === null ? t.packages.quote : formatPrice(price, language)}

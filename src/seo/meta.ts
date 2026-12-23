@@ -2,7 +2,7 @@ import type { MetaDescriptor } from 'react-router'
 import { site } from '../config'
 import { projectStyle, type ProjectId } from '../data/projects'
 import { dictionaries } from '../i18n/language'
-import { defaultLanguage, homePath, languageCodes, languageFromPath, pathInLanguage, type Language } from '../routing/paths'
+import { defaultLanguage, languageCodes, languageFromPath, languagesOfPage, pathInLanguage, type Language } from '../routing/paths'
 import { defaultVariant, variants, type VariantId } from '../variants/registry'
 
 type PageMeta = {
@@ -10,7 +10,7 @@ type PageMeta = {
   title: string
   description: string
   themeColor: string
-  // Only the agency's home page is meant for search results.
+  // Only the agency's own pages are meant for search results: the home page and the services.
   indexable: boolean
 }
 
@@ -20,7 +20,7 @@ export function portfolioMeta(pathname: string, variant: VariantId): MetaDescrip
   const isHomePage = variant === defaultVariant
   const tags = pageMeta({
     pathname,
-    title: `${site.brand} · ${t.meta.title}`,
+    title: `${t.meta.title} | ${site.brand}`,
     description: t.meta.description,
     themeColor: variants.find((item) => item.id === variant)?.paper ?? variants[0].paper,
     indexable: isHomePage,
@@ -45,31 +45,62 @@ export function absoluteUrl(pathname: string): string {
   return `${__SITE_URL__}${pathname}`
 }
 
-function pageMeta(page: PageMeta): MetaDescriptor[] {
+export function pageMeta(page: PageMeta): MetaDescriptor[] {
   const pathname = withoutTrailingSlash(page.pathname)
   return [
     { title: page.title },
     { name: 'description', content: page.description },
     { name: 'theme-color', content: page.themeColor },
-    ...(page.indexable ? [] : [{ name: 'robots', content: 'noindex' }]),
+    { name: 'robots', content: page.indexable ? 'max-image-preview:large' : 'noindex' },
     { tagName: 'link', rel: 'canonical', href: absoluteUrl(pathname) },
     ...languageAlternates(pathname),
     ...socialPreview(page, pathname),
   ]
 }
 
-// Tells search engines who we are: a web studio, where it works and in which languages.
+// Tells search engines who we are and what the site is called.
+// Google reads the site's name from the domain's root, so both point there and not to /fr.
 function businessData(language: Language): MetaDescriptor {
   return {
     'script:ld+json': {
       '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      name: site.brand,
-      description: dictionaries[language].meta.description,
-      url: absoluteUrl(homePath(language)),
-      image: absoluteUrl('/og-image.png'),
-      areaServed: { '@type': 'Country', name: 'Algeria' },
-      knowsLanguage: languageCodes,
+      '@graph': [websiteData(), organizationData(language)],
+    },
+  }
+}
+
+const organizationId = absoluteUrl('/#organization')
+
+function websiteData() {
+  return {
+    '@type': 'WebSite',
+    '@id': absoluteUrl('/#website'),
+    name: site.brand,
+    url: absoluteUrl('/'),
+    inLanguage: languageCodes,
+    publisher: { '@id': organizationId },
+  }
+}
+
+export function organizationData(language: Language) {
+  return {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: site.brand,
+    description: dictionaries[language].meta.description,
+    url: absoluteUrl('/'),
+    logo: absoluteUrl('/logo.png'),
+    image: absoluteUrl('/og-image.png'),
+    email: site.email,
+    telephone: `+${site.whatsappNumber}`,
+    areaServed: { '@type': 'Country', name: 'Algeria' },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: site.email,
+      telephone: `+${site.whatsappNumber}`,
+      areaServed: 'DZ',
+      availableLanguage: languageCodes,
     },
   }
 }
@@ -82,7 +113,7 @@ function languageAlternates(pathname: string): MetaDescriptor[] {
     hrefLang,
     href: absoluteUrl(pathInLanguage(pathname, language)),
   })
-  return [...languageCodes.map((language) => alternate(language, language)), alternate('x-default', defaultLanguage)]
+  return [...languagesOfPage(pathname).map((language) => alternate(language, language)), alternate('x-default', defaultLanguage)]
 }
 
 // The card shown when the page is shared on WhatsApp, Facebook, LinkedIn or X.
@@ -98,12 +129,13 @@ function socialPreview(page: PageMeta, pathname: string): MetaDescriptor[] {
     { property: 'og:image', content: absoluteUrl('/og-image.png') },
     { property: 'og:image:width', content: '1200' },
     { property: 'og:image:height', content: '630' },
+    { property: 'og:image:alt', content: page.title },
     { name: 'twitter:card', content: 'summary_large_image' },
   ]
 }
 
 const socialLocales: Record<Language, string> = { fr: 'fr_FR', ar: 'ar_AR', en: 'en_GB' }
 
-function withoutTrailingSlash(pathname: string): string {
+export function withoutTrailingSlash(pathname: string): string {
   return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
 }

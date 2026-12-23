@@ -13,12 +13,20 @@ export function Work() {
   return (
     <Section id="work">
       <SectionHeading title={t.work.title} lead={t.work.lead} />
-      <div className="flex snap-x snap-mandatory -mx-5 scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
-        {projects.map((project, index) => (
-          <ColourCard key={project.id} project={project} number={index + 1} />
-        ))}
-      </div>
+      <ProjectCards projects={projects} />
     </Section>
+  )
+}
+
+export function ProjectCards({ projects }: { projects: ProjectStyle[] }) {
+  const columns = projects.length === 2 ? '' : 'lg:grid-cols-3'
+
+  return (
+    <div className={`flex snap-x snap-mandatory -mx-5 scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 ${columns}`}>
+      {projects.map((project, index) => (
+        <ColourCard key={project.id} project={project} number={index + 1} />
+      ))}
+    </div>
   )
 }
 

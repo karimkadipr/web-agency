@@ -4,7 +4,7 @@ import { whatsappLink } from '../../lib/whatsapp'
 import { LanguageSwitcher } from '../../shared/LanguageSwitcher'
 import { Container, WhatsAppIcon } from '../../shared/ui'
 import { newTabProps } from '../../shared/format'
-import { usePageLinks } from './links'
+import { useHomePrefix, usePageLinks } from './links'
 import { Asterisk } from './ui'
 
 export function Nav() {
@@ -45,8 +45,10 @@ const switcherClasses = {
 }
 
 export function Wordmark({ className = 'text-2xl' }: { className?: string }) {
+  const home = useHomePrefix()
+
   return (
-    <a href="#top" dir="ltr" className={`flex items-center gap-1 font-extrabold tracking-[-0.05em] ${className}`} style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
+    <a href={home || '#top'} dir="ltr" className={`flex w-fit items-center gap-1 font-extrabold tracking-[-0.05em] ${className}`} style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
       {site.brand}
       <Asterisk className="size-[0.7em] text-accent" />
     </a>

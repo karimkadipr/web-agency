@@ -2,14 +2,14 @@ import type { Dictionary } from './fr'
 
 export const en: Dictionary = {
   meta: {
-    title: 'Web studio in Algeria',
-    description: 'Landing pages, business websites and online shops for Algerian shops and small businesses. In Arabic and French: careful design, fast pages, ready for Google, with support after launch.',
+    title: 'Website design in Algeria',
+    description: 'Business websites, landing pages and online shops in Algeria. In Arabic, French or English, fast and ready for Google. Free quote.',
   },
   nav: { why: 'Why us', work: 'Work', services: 'Services', packages: 'Packages', faq: 'Questions', contact: 'Contact', whatsapp: 'WhatsApp', language: 'Language' },
   hero: {
     eyebrow: 'Web studio · Algeria',
     title: 'Websites that bring in customers.',
-    lead: 'Landing pages, business websites and online shops for Algerian businesses.',
+    lead: 'Website design in Algeria: landing pages, business websites and online shops.',
     primary: 'Chat on WhatsApp',
     secondary: 'See our work',
   },
@@ -119,7 +119,7 @@ export const en: Dictionary = {
     ],
   },
   services: {
-    title: 'What we do.',
+    title: 'We build your website.',
     items: [
       { name: 'Landing pages', text: 'One page, one offer.' },
       { name: 'Cash-on-delivery shops', text: 'Orders by wilaya and commune.' },
@@ -149,6 +149,7 @@ export const en: Dictionary = {
     title: 'Good questions.',
     lead: 'Yours isn’t here? Ask us on WhatsApp.',
     items: [
+      { question: 'How much does a website cost in Algeria?', answer: 'It depends on what you need. Our starting prices are just above, and the quote is free.' },
       { question: 'How long does it take?', answer: 'It depends on the project. You get the date with your quote, before you commit.' },
       { question: 'What do you need from me?', answer: 'A message is enough to start. Then your logo, photos, prices and contact details.' },
       { question: 'What if there is a problem after delivery?', answer: 'Write to us and we fix it. It comes with every package.' },
