@@ -134,6 +134,7 @@ export const en: Dictionary = {
     from: 'From',
     fixed: 'Fixed price',
     renewal: { then: 'First year included, then', year: 'a year', month: 'a month', onQuote: 'Hosting and support priced in the quote' },
+    subscription: { or: 'Or monthly', trial: '14 days free' },
     currency: 'DA',
     popular: 'Most requested',
     cta: 'Choose',

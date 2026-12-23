@@ -42,6 +42,8 @@ export type Dictionary = {
     fixed: string
     // What it costs after the first year.
     renewal: { then: string; year: string; month: string; onQuote: string }
+    // The other way to pay for a shop.
+    subscription: { or: string; trial: string }
     currency: string
     popular: string
     cta: string
@@ -209,6 +211,7 @@ export const fr: Dictionary = {
     from: 'À partir de',
     fixed: 'Prix fixe',
     renewal: { then: 'Première année comprise, puis', year: 'par an', month: 'par mois', onQuote: 'Hébergement et suivi chiffrés dans le devis' },
+    subscription: { or: 'Ou au mois', trial: '14 jours gratuits' },
     currency: 'DA',
     popular: 'Le plus demandé',
     cta: 'Choisir',

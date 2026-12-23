@@ -26,7 +26,7 @@ export function OfferCards({ detailsLabel }: { detailsLabel?: string }) {
   const { t, language } = useLanguage()
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
       {packageOffers(t, language).map((offer, index) => (
         <PackageCard key={offer.name} offer={offer}>
           {detailsLabel && <DetailsLink packageIndex={index} label={detailsLabel} />}
@@ -48,7 +48,7 @@ function DetailsLink({ packageIndex, label }: { packageIndex: number; label: str
   )
 }
 
-const detailsLinkStyle = 'mb-5 block text-center font-bold underline decoration-2 underline-offset-4 hover:decoration-accent'
+const detailsLinkStyle = 'font-bold underline decoration-2 underline-offset-4 hover:decoration-accent'
 
 // Outlined cards with a hard shadow; the popular one is lime.
 function PackageCard({ offer, children }: { offer: PackageOffer; children?: ReactNode }) {
@@ -56,17 +56,20 @@ function PackageCard({ offer, children }: { offer: PackageOffer; children?: Reac
   const surface = offer.isPopular ? 'bg-lime' : 'bg-card'
 
   return (
-    <article className={`relative flex flex-col rounded-[2rem] border-2 border-ink p-7 xl:p-6 ${hardShadow} ${surface}`}>
+    <article className={`relative flex flex-col rounded-[2rem] border-2 border-ink p-7 lg:p-9 ${hardShadow} ${surface}`}>
       {offer.isPopular && (
         <span className="absolute -top-4 end-6 flex items-center gap-1.5 rounded-full border-2 border-ink bg-accent px-3 py-1 text-xs font-bold">
           <Asterisk className="size-3.5" />
           {t.packages.popular}
         </span>
       )}
-      <h3 className="text-xl font-extrabold">{offer.name}</h3>
-      <p className="mt-2 text-ink/75 xl:min-h-18">{offer.text}</p>
-      <PriceLine offer={offer} />
-      <ul className="mt-6 mb-8 space-y-3 border-t-2 border-ink pt-6">
+      <h3 className="text-2xl font-extrabold">{offer.name}</h3>
+      <p className="mt-2 text-lg text-ink/75">{offer.text}</p>
+      <div className="mt-8 flex flex-wrap items-start justify-between gap-5">
+        <PriceLine offer={offer} className="min-w-48 flex-1" />
+        <SubscriptionLink offer={offer} />
+      </div>
+      <ul className="mt-7 mb-8 grid gap-x-6 gap-y-3 border-t-2 border-ink pt-7 lg:grid-cols-2">
         {offer.features.map((feature) => (
           <li key={feature} className="flex gap-3">
             <Asterisk className="mt-1 size-4 shrink-0 text-accent" />
@@ -74,13 +77,29 @@ function PackageCard({ offer, children }: { offer: PackageOffer; children?: Reac
           </li>
         ))}
       </ul>
-      <div className="mt-auto">
-        {children}
-        <ButtonLink href={offer.whatsappHref} external className="w-full">
+      <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-4">
+        <ButtonLink href={offer.whatsappHref} external className="w-full sm:w-auto sm:min-w-40">
           {t.packages.cta}
         </ButtonLink>
+        {children}
       </div>
     </article>
+  )
+}
+
+// The monthly way to pay, which leads to both shop plans side by side.
+export function SubscriptionLink({ offer }: { offer: PackageOffer }) {
+  const { t, language } = useLanguage()
+  if (!offer.subscriptionPrice) return null
+
+  return (
+    <Link to={`${pricingPath(language)}#shop`} className="rounded-2xl border-2 border-ink bg-lilac px-4 py-3 text-sm font-bold hover:bg-pink">
+      {t.packages.subscription.or}
+      <span className="block text-xl font-extrabold whitespace-nowrap">
+        {formatPrice(offer.subscriptionPrice, language)} {t.packages.currency} {t.packages.renewal.month}
+      </span>
+      {t.packages.subscription.trial}
+    </Link>
   )
 }
 
@@ -121,11 +140,11 @@ export function PriceLine({ offer, className = 'mt-8' }: { offer: PackageOffer; 
   return (
     <div className={className}>
       <p className="text-sm font-bold">{offer.priceLabel}</p>
-      <p className="mt-1 font-display text-[2.75rem] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap rtl:tracking-normal">
+      <p className="mt-1 font-display text-[2.75rem] leading-none lg:text-6xl font-extrabold tracking-[-0.05em] whitespace-nowrap rtl:tracking-normal">
         {formatPrice(offer.price, language)}
         <span className="ms-2 text-xl tracking-normal">{t.packages.currency}</span>
       </p>
-      <p className="mt-3 text-sm font-semibold text-balance xl:min-h-10">{offer.afterwards}</p>
+      <p className="mt-3 text-sm font-semibold">{offer.afterwards}</p>
     </div>
   )
 }

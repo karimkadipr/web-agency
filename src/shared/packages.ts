@@ -1,4 +1,4 @@
-import { packagePrices, popularPackage, type PackagePrice } from '../data/packages'
+import { packagePrices, popularPackage, shopPackage, shopSubscriptionPrice, type PackagePrice } from '../data/packages'
 import type { Dictionary } from '../i18n/fr'
 import type { Language } from '../i18n/language'
 import { whatsappLink } from '../lib/whatsapp'
@@ -13,6 +13,8 @@ export type PackageOffer = {
   // What it costs after the first year.
   afterwards: string
   isPopular: boolean
+  // The monthly price, for the shop only.
+  subscriptionPrice: number | null
   whatsappHref: string
 }
 
@@ -26,6 +28,7 @@ export function packageOffers(t: Dictionary, language: Language): PackageOffer[]
       priceLabel: isStartingPrice ? t.packages.from : t.packages.fixed,
       afterwards: renewalText(renewal, t, language),
       isPopular: index === popularPackage,
+      subscriptionPrice: index === shopPackage ? shopSubscriptionPrice : null,
       whatsappHref: whatsappLink(`${t.packages.message} « ${item.name} ».`),
     }
   })

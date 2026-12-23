@@ -11,9 +11,11 @@ import { Nav } from '../variants/bold/Nav'
 import { IncludedEverywhere, OfferCards } from '../variants/bold/Packages'
 import { candyAt } from '../variants/bold/styles'
 import { Asterisk, DisplayTitle, Section, SectionHeading } from '../variants/bold/ui'
-import { pricingContent, type PricingContent } from './content'
+import { RunningCosts } from './RunningCosts'
+import { ShopPlans } from './ShopPlans'
+import { usePricingContent } from './usePricingContent'
 
-// Every price in one place: the four offers, what the shop contains, the extras and the money questions.
+// Every price in one place: the four offers, the two shop plans, what a site costs to run, the extras and the money questions.
 export function PricingPage() {
   return (
     <>
@@ -21,6 +23,7 @@ export function PricingPage() {
       <main>
         <Offers />
         <ShopOffer />
+        <RunningCosts />
         <Extras />
         <Questions />
         <Contact />
@@ -28,11 +31,6 @@ export function PricingPage() {
       <Footer />
     </>
   )
-}
-
-function usePricingContent(): PricingContent {
-  const { language } = useLanguage()
-  return pricingContent[language]
 }
 
 // The prices come right under the title: that is what people opened the page for.
@@ -60,7 +58,7 @@ function Offers() {
   )
 }
 
-// The shop has a monthly price after a year, so it shows what that pays for.
+// Both ways to pay for a shop, then what the shop contains.
 function ShopOffer() {
   const { shop } = usePricingContent()
 
@@ -70,7 +68,8 @@ function ShopOffer() {
         <Container>
           <DisplayTitle>{shop.title}</DisplayTitle>
           <p className="mt-5 max-w-2xl text-lg font-medium sm:text-xl">{shop.lead}</p>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-14">
+          <ShopPlans />
+          <div className="mt-14 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-14">
             <OrdersScreenshot />
             <ul className="space-y-4 text-lg font-semibold">
               {shop.features.map((feature) => (
@@ -112,7 +111,7 @@ function Extras() {
   const { extras } = usePricingContent()
 
   return (
-    <Section id="extras">
+    <Section id="extras" className="pt-0 sm:pt-0">
       <SectionHeading title={extras.title} lead={extras.lead} />
       <ul className="grid gap-4 md:grid-cols-3">
         {extras.items.map((name, index) => (

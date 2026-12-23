@@ -134,6 +134,7 @@ export const ar: Dictionary = {
     from: 'ابتداءً من',
     fixed: 'سعر ثابت',
     renewal: { then: 'السنة الأولى مشمولة، ثم', year: 'سنويًا', month: 'شهريًا', onQuote: 'الاستضافة والمتابعة محددتان في عرض السعر' },
+    subscription: { or: 'أو بالشهر', trial: '14 يومًا مجانًا' },
     currency: 'دج',
     popular: 'الأكثر طلبًا',
     cta: 'اختر',

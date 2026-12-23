@@ -17,6 +17,10 @@ export const packagePrices: PackagePrice[] = [
   { price: 150000, isStartingPrice: true, renewal: null },
 ]
 
+// The shop can also be paid by the month. The trial's length and the storage are in the pricing page's texts.
+export const shopSubscriptionPrice = 2900
+export const shopPackage = 2
+
 // Index of the package highlighted as the most requested.
 export const popularPackage = 1
 

@@ -1,6 +1,6 @@
 import type { MetaDescriptor } from 'react-router'
 import { site } from '../config'
-import { packagePrices } from '../data/packages'
+import { packagePrices, shopPackage, shopSubscriptionPrice } from '../data/packages'
 import { dictionaries } from '../i18n/language'
 import { pricingContent } from '../pricing/content'
 import { homePath, languageFromPath, type Language } from '../routing/paths'
@@ -34,7 +34,7 @@ function pricingData(pathname: string, language: Language): MetaDescriptor {
           url: absoluteUrl(pathname),
           provider: organizationData(language),
           areaServed: { '@type': 'Country', name: 'Algeria' },
-          hasOfferCatalog: { '@type': 'OfferCatalog', name: meta.title, itemListElement: offersData(language) },
+          hasOfferCatalog: { '@type': 'OfferCatalog', name: meta.title, itemListElement: [...offersData(language), subscriptionData(language)] },
         },
         breadcrumbData([
           { name: home, pathname: homePath(language) },
@@ -56,4 +56,14 @@ function offersData(language: Language) {
       priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'DZD', ...amount },
     }
   })
+}
+
+function subscriptionData(language: Language) {
+  const { name, note } = pricingContent[language].shop.plans.subscription
+  return {
+    '@type': 'Offer',
+    name: `${dictionaries[language].packages.items[shopPackage].name} : ${name}`,
+    description: note,
+    priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'DZD', price: shopSubscriptionPrice, unitCode: 'MON' },
+  }
 }
