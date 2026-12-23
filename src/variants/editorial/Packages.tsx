@@ -3,13 +3,13 @@ import { formatPrice, packageOffers, type PackageOffer } from '../../shared/pack
 import { ButtonLink, Section, SectionHeading } from './ui'
 
 export function Packages() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   return (
     <Section id="packages" className="border-t border-line">
       <SectionHeading title={t.packages.title} lead={t.packages.lead} />
-      <div className="grid gap-5 lg:grid-cols-3">
-        {packageOffers(t).map((offer) => (
+      <div className="grid gap-5 md:grid-cols-2">
+        {packageOffers(t, language).map((offer) => (
           <PackageCard key={offer.name} offer={offer} />
         ))}
       </div>
@@ -29,7 +29,7 @@ function PackageCard({ offer }: { offer: PackageOffer }) {
         {offer.isPopular && <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-white">{t.packages.popular}</span>}
       </div>
       <p className={`mt-2 ${mutedText}`}>{offer.text}</p>
-      <PriceLine price={offer.price} mutedText={mutedText} />
+      <PriceLine offer={offer} mutedText={mutedText} />
       <ul className="mt-6 space-y-3 border-t border-current/15 pt-6">
         {offer.features.map((feature) => (
           <li key={feature} className="flex gap-3">
@@ -45,19 +45,16 @@ function PackageCard({ offer }: { offer: PackageOffer }) {
   )
 }
 
-function PriceLine({ price, mutedText }: { price: number | null; mutedText: string }) {
+function PriceLine({ offer, mutedText }: { offer: PackageOffer; mutedText: string }) {
   const { t, language } = useLanguage()
-
-  if (price === null) {
-    return <p className="mt-8 font-display text-5xl leading-none">{t.packages.quote}</p>
-  }
 
   return (
     <div className="mt-8">
-      <p className={`text-sm ${mutedText}`}>{t.packages.from}</p>
+      <p className={`text-sm ${mutedText}`}>{offer.priceLabel}</p>
       <p className="mt-1 font-display text-5xl leading-none">
-        {formatPrice(price, language)} <span className="text-2xl">{t.packages.currency}</span>
+        {formatPrice(offer.price, language)} <span className="text-2xl">{t.packages.currency}</span>
       </p>
+      <p className={`mt-3 text-sm ${mutedText}`}>{offer.afterwards}</p>
     </div>
   )
 }

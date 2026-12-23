@@ -4,7 +4,7 @@ import type { ServiceId } from '../data/services'
 import { homePath, languageFromPath, type ServiceLanguage } from '../routing/paths'
 import { servicesContent } from '../services/content'
 import { defaultVariant, variants } from '../variants/registry'
-import { absoluteUrl, organizationData, pageMeta, withoutTrailingSlash } from './meta'
+import { absoluteUrl, breadcrumbData, organizationData, pageMeta, withoutTrailingSlash } from './meta'
 
 // Kept apart from meta.ts so the home page doesn't load the service texts.
 
@@ -26,16 +26,16 @@ export function serviceMeta(pathname: string, id: ServiceId): MetaDescriptor[] {
 function serviceData(pathname: string, language: ServiceLanguage, id: ServiceId): MetaDescriptor {
   const { home, items } = servicesContent[language]
   const { title, description } = items[id]
-  const breadcrumb = [
-    { '@type': 'ListItem', position: 1, name: home, item: absoluteUrl(homePath(language)) },
-    { '@type': 'ListItem', position: 2, name: title, item: absoluteUrl(pathname) },
-  ]
+  const breadcrumb = breadcrumbData([
+    { name: home, pathname: homePath(language) },
+    { name: title, pathname },
+  ])
   return {
     'script:ld+json': {
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'Service', name: title, description, url: absoluteUrl(pathname), provider: organizationData(language), areaServed: { '@type': 'Country', name: 'Algeria' } },
-        { '@type': 'BreadcrumbList', itemListElement: breadcrumb },
+        breadcrumb,
       ],
     },
   }

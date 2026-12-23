@@ -11,7 +11,7 @@ import { Contact } from '../variants/bold/Contact'
 import { QuestionList } from '../variants/bold/Faq'
 import { Footer } from '../variants/bold/Footer'
 import { Nav } from '../variants/bold/Nav'
-import { IncludedEverywhere, PriceLine } from '../variants/bold/Packages'
+import { AllPricesLink, IncludedEverywhere, PriceLine } from '../variants/bold/Packages'
 import { candyAt } from '../variants/bold/styles'
 import { Asterisk, ButtonLink, Section, SectionHeading } from '../variants/bold/ui'
 import { ProjectCards } from '../variants/bold/Work'
@@ -154,7 +154,7 @@ function Examples({ id }: ServiceProps) {
 }
 
 function Price({ id }: ServiceProps) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const content = useServicesContent()
   const { surface, packageIndex } = serviceStyle(id)
 
@@ -162,10 +162,11 @@ function Price({ id }: ServiceProps) {
     <Section id="price" className="pt-0 sm:pt-0">
       <SectionHeading title={content.priceTitle} lead={t.packages.lead} />
       <div className={`flex flex-col gap-8 rounded-[2rem] border-2 border-ink p-7 sm:flex-row sm:items-end sm:justify-between sm:p-8 ${surface}`}>
-        <PriceLine price={packageOffers(t)[packageIndex].price} className="" />
+        <PriceLine offer={packageOffers(t, language)[packageIndex]} className="" />
         <AskButton id={id} />
       </div>
       <IncludedEverywhere />
+      <AllPricesLink />
     </Section>
   )
 }

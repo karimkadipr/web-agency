@@ -105,6 +105,12 @@ export function organizationData(language: Language) {
   }
 }
 
+// The path from the home page to this one, shown above its title in search results.
+export function breadcrumbData(steps: { name: string; pathname: string }[]) {
+  const itemListElement = steps.map(({ name, pathname }, index) => ({ '@type': 'ListItem', position: index + 1, name, item: absoluteUrl(pathname) }))
+  return { '@type': 'BreadcrumbList', itemListElement }
+}
+
 // Tells search engines where the same page is in each language.
 function languageAlternates(pathname: string): MetaDescriptor[] {
   const alternate = (hrefLang: string, language: Language) => ({

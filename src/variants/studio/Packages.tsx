@@ -3,13 +3,13 @@ import { formatPrice, packageOffers, type PackageOffer } from '../../shared/pack
 import { ButtonLink, MonoLabel, Section, SectionHeading } from './ui'
 
 export function Packages() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   return (
     <Section id="packages">
       <SectionHeading index={4} label={t.nav.packages} title={t.packages.title} lead={t.packages.lead} />
-      <div className="grid gap-5 lg:grid-cols-3">
-        {packageOffers(t).map((offer) => (
+      <div className="grid gap-5 md:grid-cols-2">
+        {packageOffers(t, language).map((offer) => (
           <PackageCard key={offer.name} offer={offer} />
         ))}
       </div>
@@ -29,7 +29,7 @@ function PackageCard({ offer }: { offer: PackageOffer }) {
         {offer.isPopular && <MonoLabel className="text-accent">● {t.packages.popular}</MonoLabel>}
       </div>
       <p className="mt-2 text-sm text-muted">{offer.text}</p>
-      <PriceLine price={offer.price} />
+      <PriceLine offer={offer} />
       <ul className="mt-7 space-y-3 border-t border-line pt-6 text-[15px]">
         {offer.features.map((feature) => (
           <li key={feature} className="flex gap-3">
@@ -45,16 +45,17 @@ function PackageCard({ offer }: { offer: PackageOffer }) {
   )
 }
 
-function PriceLine({ price }: { price: number | null }) {
+function PriceLine({ offer }: { offer: PackageOffer }) {
   const { t, language } = useLanguage()
 
   return (
     <div className="mt-8">
-      <MonoLabel>{price === null ? '—' : t.packages.from}</MonoLabel>
+      <MonoLabel>{offer.priceLabel}</MonoLabel>
       <p className="mt-2 font-display text-5xl leading-none font-medium tracking-[-0.04em] rtl:tracking-normal">
-        {price === null ? t.packages.quote : formatPrice(price, language)}
-        {price !== null && <span className="ms-2 font-mono text-base tracking-normal text-muted">{t.packages.currency}</span>}
+        {formatPrice(offer.price, language)}
+        <span className="ms-2 font-mono text-base tracking-normal text-muted">{t.packages.currency}</span>
       </p>
+      <p className="mt-3 text-sm text-muted">{offer.afterwards}</p>
     </div>
   )
 }

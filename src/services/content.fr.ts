@@ -44,7 +44,7 @@ export const fr: ServicesContent = {
       ],
       fit: ['Vous vendez déjà sur Instagram ou Facebook.', 'Vous notez les commandes à la main.', 'Vous avez plusieurs produits à montrer.'],
       questions: [
-        { question: 'Combien coûte une boutique en ligne en Algérie ?', answer: 'Cela dépend du nombre de produits et des fonctions. Dites-nous ce que vous vendez, le devis est gratuit.' },
+        { question: 'Combien coûte une boutique en ligne en Algérie ?', answer: 'Le prix est écrit juste au-dessus : la boutique installée, 30 produits ajoutés par nous et la première année comprise.' },
         { question: 'Peut-on payer par carte CIB ou Edahabia ?', answer: 'C’est possible si votre dossier est accepté par le prestataire de paiement. On regarde ensemble au moment du devis.' },
         { question: 'Travaillez-vous avec ma société de livraison ?', answer: 'Dites-nous laquelle. Si elle permet de se connecter à son système, on l’étudie dans le devis.' },
         { question: 'Je peux ajouter mes produits moi-même ?', answer: 'Oui, depuis votre tableau de bord. On vous montre comment faire.' },

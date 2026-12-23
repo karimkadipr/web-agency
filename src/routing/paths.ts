@@ -24,6 +24,8 @@ export const serviceSlugs = {
   showcase: 'site-vitrine',
 } satisfies Record<ServiceId, string>
 
+export const pricingSlug = 'tarifs'
+
 // The service pages are written in these languages only.
 export const serviceLanguages = ['fr', 'ar'] as const satisfies Language[]
 export type ServiceLanguage = (typeof serviceLanguages)[number]
@@ -43,6 +45,10 @@ export function projectPath(language: Language, id: ProjectId): string {
 
 export function servicePath(language: Language, id: ServiceId): string {
   return `/${language}/${serviceSlugs[id]}`
+}
+
+export function pricingPath(language: Language): string {
+  return `/${language}/${pricingSlug}`
 }
 
 export function hasServicePages(language: Language): language is ServiceLanguage {

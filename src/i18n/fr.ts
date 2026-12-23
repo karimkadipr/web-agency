@@ -39,10 +39,13 @@ export type Dictionary = {
     title: string
     lead: string
     from: string
-    quote: string
+    fixed: string
+    // What it costs after the first year.
+    renewal: { then: string; year: string; month: string; onQuote: string }
     currency: string
     popular: string
     cta: string
+    allPrices: string
     message: string
     items: PackageText[]
     includedTitle: string
@@ -77,7 +80,7 @@ export const fr: Dictionary = {
     title: 'Création de site web en Algérie',
     description: 'Création de sites vitrines, landing pages et boutiques en ligne en Algérie. En français et en arabe, rapides et prêts pour Google. Devis gratuit.',
   },
-  nav: { why: 'Pourquoi nous', work: 'Travaux', services: 'Services', packages: 'Offres', faq: 'Questions', contact: 'Contact', whatsapp: 'WhatsApp', language: 'Langue' },
+  nav: { why: 'Pourquoi nous', work: 'Travaux', services: 'Services', packages: 'Tarifs', faq: 'Questions', contact: 'Contact', whatsapp: 'WhatsApp', language: 'Langue' },
   hero: {
     eyebrow: 'Studio web · Algérie',
     title: 'Des sites qui font venir des clients.',
@@ -204,18 +207,21 @@ export const fr: Dictionary = {
     title: 'Des prix clairs.',
     lead: 'Le devis est toujours gratuit.',
     from: 'À partir de',
-    quote: 'Sur devis',
+    fixed: 'Prix fixe',
+    renewal: { then: 'Première année comprise, puis', year: 'par an', month: 'par mois', onQuote: 'Hébergement et suivi chiffrés dans le devis' },
     currency: 'DA',
     popular: 'Le plus demandé',
-    cta: 'Choisir cette offre',
+    cta: 'Choisir',
+    allPrices: 'Options et questions sur les prix',
     message: 'Bonjour, je suis intéressé par l’offre',
     items: [
-      { name: 'Landing page', text: 'Pour vendre un produit ou une offre.', features: ['Une page', 'Arabe et français', 'Formulaire et bouton WhatsApp'] },
-      { name: 'Site vitrine', text: 'Pour présenter votre activité.', features: ['Jusqu’à 5 pages', 'Arabe et français', 'Carte, horaires et avis clients'] },
-      { name: 'Sur mesure', text: 'Boutique, réservations ou application.', features: ['Étude de votre besoin', 'Fonctions sur mesure', 'Tableau de bord'] },
+      { name: 'Landing page', text: 'Pour vendre un produit ou une offre.', features: ['Une page', 'Arabe et français', 'Formulaire et bouton WhatsApp', 'Pixel Facebook et TikTok'] },
+      { name: 'Site vitrine', text: 'Pour présenter votre activité.', features: ['Jusqu’à 5 pages', 'Arabe et français', 'Carte, horaires et avis clients', 'Formulaire et bouton WhatsApp'] },
+      { name: 'Boutique en ligne', text: 'Pour vendre avec paiement à la livraison.', features: ['30 produits ajoutés par nous', 'Arabe et français', 'Prix de livraison par wilaya', 'Tableau de bord des commandes'] },
+      { name: 'Sur mesure', text: 'Réservations, outil de gestion ou application.', features: ['Étude de votre besoin', 'Fonctions sur mesure', 'Tableau de bord', 'Prix fixé avant de commencer'] },
     ],
     includedTitle: 'Dans chaque offre',
-    included: ['Design fait pour vous', 'Rapide et prêt pour Google', 'Mise en ligne', 'Suivi après livraison'],
+    included: ['Design à vos couleurs', 'Rapide et prêt pour Google', 'Mise en ligne', 'Suivi après livraison'],
   },
   faq: {
     title: 'Bonnes questions.',

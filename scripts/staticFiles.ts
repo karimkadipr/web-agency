@@ -1,7 +1,7 @@
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { ServiceId } from '../src/data/services'
-import { defaultLanguage, homePath, languagesOfPage, pathInLanguage, servicePath, serviceSlugs } from '../src/routing/paths'
+import { defaultLanguage, homePath, languagesOfPage, pathInLanguage, pricingPath, servicePath, serviceSlugs } from '../src/routing/paths'
 import { resolveSiteUrl } from '../site-url'
 
 // Pre-rendered like any page, then moved to 404.html, the file Vercel serves for unknown addresses.
@@ -16,10 +16,10 @@ export async function writeStaticFiles(clientDirectory: string) {
   await letTextLoadBeforeScripts(clientDirectory)
 }
 
-// The home page and the services, in each of their languages: the other pages are not meant for search results.
+// The home page, the prices and the services, in each of their languages: the other pages are not meant for search results.
 function sitemap(siteUrl: string): string {
   const services = Object.keys(serviceSlugs) as ServiceId[]
-  const pages = [homePath(defaultLanguage), ...services.map((id) => servicePath(defaultLanguage, id))]
+  const pages = [homePath(defaultLanguage), pricingPath(defaultLanguage), ...services.map((id) => servicePath(defaultLanguage, id))]
   const urls = pages.map((page) => sitemapEntries(siteUrl, page)).join('')
 
   return `<?xml version="1.0" encoding="UTF-8"?>
