@@ -1,5 +1,6 @@
 import type { GallerySiteId } from '../data/gallerySites'
-import type { ProductId, ProductPageId } from '../data/products'
+import type { ProductId } from '../config'
+import type { ProductPageId } from '../data/products'
 import type { ProjectId } from '../data/projects'
 
 type ProjectText = {
@@ -47,9 +48,10 @@ export type Dictionary = {
     from: string
     fixed: string
     // What it costs after the first year.
-    renewal: { then: string; year: string; month: string; onQuote: string }
-    // The other way to pay for a shop.
-    subscription: { or: string; trial: string }
+    renewal: { then: string; year: string; onQuote: string }
+    // Our software, whose prices are on each product's site.
+    products: { title: string; open: string; ask: string; message: string }
+    customTitle: string
     currency: string
     popular: string
     cta: string
@@ -238,12 +240,13 @@ export const fr: Dictionary = {
     ],
   },
   packages: {
-    title: 'Des prix clairs.',
-    lead: 'Le devis est toujours gratuit.',
+    title: 'Combien ça coûte\u00a0?',
+    lead: 'Nos logiciels ont chacun leurs prix, sur leur site. Un projet fait pour vous se paie une fois.',
     from: 'À partir de',
     fixed: 'Prix fixe',
-    renewal: { then: 'Première année comprise, puis', year: 'par an', month: 'par mois', onQuote: 'Hébergement et suivi chiffrés dans le devis' },
-    subscription: { or: 'Ou au mois', trial: '14 jours gratuits' },
+    renewal: { then: 'Première année comprise, puis', year: 'par an', onQuote: 'Hébergement et suivi chiffrés dans le devis' },
+    products: { title: 'Un logiciel prêt', open: 'Voir les tarifs', ask: 'Demander le prix', message: 'Bonjour, je voudrais connaître le prix de' },
+    customTitle: 'Un projet fait pour vous',
     currency: 'DA',
     popular: 'Le plus demandé',
     cta: 'Choisir',
@@ -252,7 +255,6 @@ export const fr: Dictionary = {
     items: [
       { name: 'Landing page', text: 'Pour vendre un produit ou une offre.', features: ['Une page', 'Arabe et français', 'Formulaire et bouton WhatsApp', 'Pixel Facebook et TikTok'] },
       { name: 'Site vitrine', text: 'Pour présenter votre activité.', features: ['Jusqu’à 5 pages', 'Arabe et français', 'Carte, horaires et avis clients', 'Formulaire et bouton WhatsApp'] },
-      { name: 'Boutique en ligne', text: 'Pour vendre avec paiement à la livraison.', features: ['30 produits ajoutés par nous', 'Arabe et français', 'Prix de livraison par wilaya', 'Tableau de bord des commandes'] },
       { name: 'Sur mesure', text: 'Réservations, outil de gestion ou application.', features: ['Étude de votre besoin', 'Fonctions sur mesure', 'Tableau de bord', 'Prix fixé avant de commencer'] },
     ],
     includedTitle: 'Dans chaque offre',

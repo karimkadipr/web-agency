@@ -24,7 +24,7 @@ export function Hero() {
                   <WhatsAppIcon />
                   {t.hero.primary}
                 </ButtonLink>
-                <ButtonLink href="#work" variant="paper">
+                <ButtonLink href="#products" variant="paper">
                   {t.hero.secondary}
                   <ArrowIcon />
                 </ButtonLink>

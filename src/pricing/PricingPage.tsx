@@ -8,21 +8,19 @@ import { Contact } from '../variants/bold/Contact'
 import { QuestionList } from '../variants/bold/Faq'
 import { Footer } from '../variants/bold/Footer'
 import { Nav } from '../variants/bold/Nav'
-import { IncludedEverywhere, OfferCards } from '../variants/bold/Packages'
+import { CustomOffers, IncludedEverywhere, ProductPrices } from '../variants/bold/Packages'
 import { candyAt } from '../variants/bold/styles'
-import { Asterisk, DisplayTitle, Section, SectionHeading } from '../variants/bold/ui'
+import { Section, SectionHeading } from '../variants/bold/ui'
 import { RunningCosts } from './RunningCosts'
-import { ShopPlans } from './ShopPlans'
 import { usePricingContent } from './usePricingContent'
 
-// Every price in one place: the four offers, the two shop plans, what a site costs to run, the extras and the money questions.
+// Every price in one place: where our products have theirs, custom projects, what a site costs to run, the extras and the money questions.
 export function PricingPage() {
   return (
     <>
       <Nav />
       <main>
         <Offers />
-        <ShopOffer />
         <RunningCosts />
         <Extras />
         <Questions />
@@ -50,59 +48,11 @@ function Offers() {
           {content.title}
         </h1>
         <p className="mt-5 mb-12 text-lg font-medium sm:text-xl">{content.lead}</p>
-        <h2 className="sr-only">{t.packages.title}</h2>
-        <OfferCards detailsLabel={content.details} />
+        <ProductPrices />
+        <CustomOffers detailsLabel={content.details} />
         <IncludedEverywhere />
       </Container>
     </section>
-  )
-}
-
-// Both ways to pay for a shop, then what the shop contains.
-function ShopOffer() {
-  const { shop } = usePricingContent()
-
-  return (
-    <section id="shop" className="px-3">
-      <div className="rounded-[2rem] bg-lime py-14 sm:rounded-[2.5rem] sm:py-24">
-        <Container>
-          <DisplayTitle>{shop.title}</DisplayTitle>
-          <p className="mt-5 max-w-2xl text-lg font-medium sm:text-xl">{shop.lead}</p>
-          <ShopPlans />
-          <div className="mt-14 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-14">
-            <OrdersScreenshot />
-            <ul className="space-y-4 text-lg font-semibold">
-              {shop.features.map((feature) => (
-                <li key={feature} className="flex gap-3">
-                  <Asterisk className="mt-1 size-5 shrink-0 text-ink" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </div>
-    </section>
-  )
-}
-
-function OrdersScreenshot() {
-  const { shop } = usePricingContent()
-
-  return (
-    <figure>
-      <img
-        src="/shop-orders.webp"
-        srcSet="/shop-orders-small.webp 720w, /shop-orders.webp 1200w"
-        sizes="(min-width: 1024px) 600px, 90vw"
-        alt={shop.screenshot}
-        width={1200}
-        height={750}
-        loading="lazy"
-        className="h-auto w-full rounded-2xl border-2 border-ink"
-      />
-      <figcaption className="mt-3 text-sm font-medium">{shop.caption}</figcaption>
-    </figure>
   )
 }
 
@@ -113,7 +63,7 @@ function Extras() {
   return (
     <Section id="extras" className="pt-0 sm:pt-0">
       <SectionHeading title={extras.title} lead={extras.lead} />
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid gap-4 md:grid-cols-2">
         {extras.items.map((name, index) => (
           <li key={name} className={`rounded-[2rem] border-2 border-ink p-6 sm:p-7 ${candyAt(index + 1)}`}>
             <h3 className="text-lg font-bold">{name}</h3>

@@ -1,9 +1,8 @@
-import type { site } from '../config'
+import type { ProductId } from '../config'
 import type { Language } from '../routing/paths'
 import { siteAddress } from './siteAddress'
 
 // The software we make and run ourselves. The texts live in the i18n dictionaries.
-export type ProductId = keyof typeof site.productSites
 export type ProductPageId = 'site' | 'clinics' | 'patients'
 
 export type Product = {
@@ -20,6 +19,10 @@ export const products: Product[] = [
   { id: 'shops', background: '#0b3b2d', ink: '#ffffff', pages: [{ id: 'site', path: '' }] },
 ]
 
+export function findProduct(id: ProductId): Product {
+  return products.find((product) => product.id === id) ?? products[0]
+}
+
 export function isOnline(product: Product): boolean {
   return siteAddress(product.id) !== ''
 }
@@ -28,6 +31,11 @@ export function isOnline(product: Product): boolean {
 export function productPageUrl(product: Product, path: string, language: Language): string {
   const folder = language === 'fr' ? '/' : `/${language}/`
   return `${siteAddress(product.id)}${folder}${path}`
+}
+
+// Every product's site has its prices at the same address.
+export function productPricesUrl(product: Product, language: Language): string {
+  return productPageUrl(product, 'tarifs/', language)
 }
 
 export function productScreen(product: Product, language: Language): string {

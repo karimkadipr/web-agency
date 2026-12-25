@@ -1,4 +1,4 @@
-import { packagePrices, shopPackage, shopSubscriptionPrice } from '../data/packages'
+import { siteRenewal } from '../data/packages'
 import { useLanguage } from '../i18n/language'
 import { formatPrice } from '../shared/packages'
 import { candyAt } from '../variants/bold/styles'
@@ -13,7 +13,7 @@ export function RunningCosts() {
     <Section id="renewal">
       <SectionHeading title={runningCosts.title} lead={runningCosts.lead} />
       <CostReasons />
-      <CostTable />
+      <YearlyCost />
       <p className="mt-6 max-w-3xl text-lg font-medium">{runningCosts.stopping}</p>
     </Section>
   )
@@ -34,35 +34,21 @@ function CostReasons() {
   )
 }
 
-function CostTable() {
-  const { runningCosts } = usePricingContent()
+function YearlyCost() {
+  const { language, t } = useLanguage()
+  const { row } = usePricingContent().runningCosts
 
   return (
-    <dl className="mt-10 divide-y-2 divide-ink rounded-[2rem] border-2 border-ink bg-card px-6 sm:px-8">
-      {useRunningPrices().map((price, index) => (
-        <div key={runningCosts.rows[index].name} className="flex flex-col gap-x-8 gap-y-1 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <dt>
-            <span className="block text-lg font-bold">{runningCosts.rows[index].name}</span>
-            <span className="text-ink/75">{runningCosts.rows[index].text}</span>
-          </dt>
-          <dd className="shrink-0 text-xl font-extrabold">{price}</dd>
-        </div>
-      ))}
+    <dl className="mt-10 rounded-[2rem] border-2 border-ink bg-card px-6 sm:px-8">
+      <div className="flex flex-col gap-x-8 gap-y-1 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <dt>
+          <span className="block text-lg font-bold">{row.name}</span>
+          <span className="text-ink/75">{row.text}</span>
+        </dt>
+        <dd className="shrink-0 text-xl font-extrabold">
+          {formatPrice(siteRenewal, language)} {t.packages.currency} {t.packages.renewal.year}
+        </dd>
+      </div>
     </dl>
   )
-}
-
-// In the order of the texts: a site, a shop paid once, a shop on subscription.
-function useRunningPrices(): string[] {
-  const { language, t } = useLanguage()
-  const { currency, renewal } = t.packages
-  const siteRenewal = packagePrices[0].renewal!
-  const shopRenewal = packagePrices[shopPackage].renewal!
-  const amount = (price: number) => `${formatPrice(price, language)} ${currency}`
-
-  return [
-    `${amount(siteRenewal.amount)} ${renewal[siteRenewal.period]}`,
-    `${amount(shopRenewal.amount)} ${renewal[shopRenewal.period]}`,
-    `${amount(shopSubscriptionPrice)} ${renewal.month}`,
-  ]
 }

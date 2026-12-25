@@ -9,7 +9,7 @@ export function usePageLinks(): Link[] {
   const home = useHomePrefix()
   return [
     { href: `${home}#why`, label: t.nav.why },
-    { href: `${home}#work`, label: t.nav.work },
+    { href: `${home}#products`, label: t.nav.work },
     { href: `${home}#services`, label: t.nav.services },
     { href: pricingPath(language), label: t.nav.packages },
     { href: '#faq', label: t.nav.faq },

@@ -11,3 +11,5 @@ export const site = {
   // The same for the gallery of example sites (the landing-gallery project).
   gallerySite: '',
 }
+
+export type ProductId = keyof typeof site.productSites

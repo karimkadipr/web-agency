@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { packageOffers } from '../shared/packages'
 import { ProjectPreview } from '../shared/ProjectPreview'
 import { ArrowIcon, Container, WhatsAppIcon } from '../shared/ui'
+import { findProduct } from '../data/products'
 import { projectStyle } from '../data/projects'
 import { services, serviceStyle, type ServiceId } from '../data/services'
 import { useLanguage } from '../i18n/language'
@@ -11,7 +12,7 @@ import { Contact } from '../variants/bold/Contact'
 import { QuestionList } from '../variants/bold/Faq'
 import { Footer } from '../variants/bold/Footer'
 import { Nav } from '../variants/bold/Nav'
-import { AllPricesLink, IncludedEverywhere, PriceLine, SubscriptionLink } from '../variants/bold/Packages'
+import { AllPricesLink, IncludedEverywhere, PriceLine, ProductPriceLink } from '../variants/bold/Packages'
 import { candyAt } from '../variants/bold/styles'
 import { Asterisk, ButtonLink, Section, SectionHeading } from '../variants/bold/ui'
 import { ProjectCards } from '../variants/bold/Work'
@@ -154,22 +155,30 @@ function Examples({ id }: ServiceProps) {
 }
 
 function Price({ id }: ServiceProps) {
-  const { t, language } = useLanguage()
-  const content = useServicesContent()
-  const { surface, packageIndex } = serviceStyle(id)
-  const offer = packageOffers(t, language)[packageIndex]
+  const { priceTitle } = useServicesContent()
+  const { price } = serviceStyle(id)
 
   return (
     <Section id="price" className="pt-0 sm:pt-0">
-      <SectionHeading title={content.priceTitle} lead={t.packages.lead} />
-      <div className={`flex flex-col gap-8 rounded-[2rem] border-2 border-ink p-7 sm:flex-row sm:items-end sm:justify-between sm:p-8 ${surface}`}>
+      <SectionHeading title={priceTitle} />
+      {'product' in price ? <ProductPriceLink product={findProduct(price.product)} /> : <PackagePrice id={id} packageIndex={price.packageIndex} />}
+      <AllPricesLink />
+    </Section>
+  )
+}
+
+function PackagePrice({ id, packageIndex }: ServiceProps & { packageIndex: number }) {
+  const { t, language } = useLanguage()
+  const offer = packageOffers(t, language)[packageIndex]
+
+  return (
+    <>
+      <div className={`flex flex-col gap-8 rounded-[2rem] border-2 border-ink p-7 sm:flex-row sm:items-end sm:justify-between sm:p-8 ${serviceStyle(id).surface}`}>
         <PriceLine offer={offer} className="" />
-        <SubscriptionLink offer={offer} />
         <AskButton id={id} />
       </div>
       <IncludedEverywhere />
-      <AllPricesLink />
-    </Section>
+    </>
   )
 }
 
