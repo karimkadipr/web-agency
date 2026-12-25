@@ -37,6 +37,17 @@ export const en: Dictionary = {
     delivery: { title: 'Delivered fast.', text: 'Your quote comes with a date.', link: 'See the steps' },
     support: { title: 'Still here afterwards.', text: 'Something breaks? We fix it.', link: 'See how support works' },
   },
+  products: {
+    title: 'Our software.',
+    lead: 'Designed and built by us, for Algeria.',
+    soon: 'Online soon',
+    open: { site: 'Visit the site', clinics: 'For clinics', patients: 'For patients' },
+    items: {
+      sahla: { name: 'Sahla', sector: 'Medical appointments', summary: 'The clinic’s calendar, even without internet, and online appointment requests for patients.', screen: 'A clinic’s calendar in Sahla Pro' },
+      stokaty: { name: 'Stokaty', sector: 'Till and stock', summary: 'A shop’s till, stock and customer credit. It keeps selling when the internet drops.', screen: 'The Stokaty till with a cart' },
+      shops: { name: 'Online shops', sector: 'E-commerce', summary: 'A shop that is ready to sell: cash on delivery, a price per wilaya and twenty-one themes.', screen: 'The home page of a clothes shop' },
+    },
+  },
   work: {
     title: 'Picture yours.',
     lead: 'Six concept projects, one per trade.',

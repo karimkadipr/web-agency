@@ -1,3 +1,4 @@
+import type { ProductId, ProductPageId } from '../data/products'
 import type { ProjectId } from '../data/projects'
 
 type ProjectText = {
@@ -9,6 +10,7 @@ type ProjectText = {
   features: string[]
 }
 
+type ProductText = { name: string; sector: string; summary: string; screen: string }
 type Step = { title: string; text: string }
 type Quality = { name: string; title: string; points: string[] }
 type LinkedReason = { title: string; text: string; link: string }
@@ -30,6 +32,7 @@ export type Dictionary = {
     delivery: LinkedReason
     support: LinkedReason
   }
+  products: { title: string; lead: string; soon: string; open: Record<ProductPageId, string>; items: Record<ProductId, ProductText> }
   work: { title: string; lead: string; concept: string; open: string; back: string; madeBy: string }
   projects: Record<ProjectId, ProjectText>
   process: { title: string; steps: Step[] }
@@ -113,6 +116,17 @@ export const fr: Dictionary = {
     },
     delivery: { title: 'Livré vite.', text: 'La date est fixée dès le devis.', link: 'Voir les étapes' },
     support: { title: 'Toujours là après.', text: 'Un problème ? On le répare.', link: 'Voir le suivi' },
+  },
+  products: {
+    title: 'Nos logiciels.',
+    lead: 'Conçus et développés par nous, pour l’Algérie.',
+    soon: 'Bientôt en ligne',
+    open: { site: 'Voir le site', clinics: 'Pour les cabinets', patients: 'Pour les patients' },
+    items: {
+      sahla: { name: 'Sahla', sector: 'Rendez-vous médicaux', summary: 'L’agenda du cabinet, même sans internet, et la demande de rendez-vous en ligne pour les patients.', screen: 'L’agenda d’un cabinet dans Sahla Pro' },
+      stokaty: { name: 'Stokaty', sector: 'Caisse et stock', summary: 'La caisse, le stock et le kridi d’un magasin. Elle vend même quand internet coupe.', screen: 'La caisse de Stokaty avec un panier' },
+      shops: { name: 'Boutiques en ligne', sector: 'E-commerce', summary: 'Une boutique prête à vendre : paiement à la livraison, prix par wilaya et vingt et un thèmes.', screen: 'La page d’accueil d’une boutique de vêtements' },
+    },
   },
   work: {
     title: 'Imaginez le vôtre.',

@@ -5,6 +5,7 @@ import { Hero } from './Hero'
 import { Nav } from './Nav'
 import { Packages } from './Packages'
 import { Process } from './Process'
+import { Products } from './Products'
 import { Services } from './Services'
 import { Support } from './Support'
 import { Why } from './Why'
@@ -21,6 +22,7 @@ export default function BoldPage() {
       <main>
         <Hero />
         <Why />
+        <Products />
         <Work />
         <Services />
         <Process />

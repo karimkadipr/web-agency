@@ -5,4 +5,7 @@ export const site = {
   whatsappNumber: '213000000000', // international format, no "+" or spaces
   phoneDisplay: '+213 000 00 00 00',
   email: 'contact@example.com',
+  // Where each product's own site is online, such as 'https://sahla.example.com' (no final slash).
+  // While one is empty, its card says "coming soon" instead of linking to it.
+  productSites: { sahla: '', stokaty: '', shops: '' },
 }
