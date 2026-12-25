@@ -1,3 +1,4 @@
+import type { GallerySiteId } from '../data/gallerySites'
 import type { ProductId, ProductPageId } from '../data/products'
 import type { ProjectId } from '../data/projects'
 
@@ -11,6 +12,7 @@ type ProjectText = {
 }
 
 type ProductText = { name: string; sector: string; summary: string; screen: string }
+type ExampleText = { name: string; sector: string; feature: string }
 type Step = { title: string; text: string }
 type Quality = { name: string; title: string; points: string[] }
 type LinkedReason = { title: string; text: string; link: string }
@@ -34,6 +36,7 @@ export type Dictionary = {
   }
   products: { title: string; lead: string; soon: string; open: Record<ProductPageId, string>; items: Record<ProductId, ProductText> }
   work: { title: string; lead: string; concept: string; open: string; back: string; madeBy: string }
+  examples: { title: string; lead: string; all: string; items: Record<GallerySiteId, ExampleText> }
   projects: Record<ProjectId, ProjectText>
   process: { title: string; steps: Step[] }
   support: { title: string; items: Step[]; chatLabel: string; chat: ChatMessage[] }
@@ -135,6 +138,21 @@ export const fr: Dictionary = {
     open: 'Voir la page',
     back: 'Retour aux travaux',
     madeBy: 'Une page imaginée par',
+  },
+  examples: {
+    title: 'Essayez-les.',
+    lead: 'Huit autres exemples\u00a0: réservez une table, remplissez un panier, calculez un devis.',
+    all: 'Voir toute la galerie',
+    items: {
+      kanoun: { name: 'El Kanoun', sector: 'Restaurant', feature: 'Carte et réservation de table' },
+      triq: { name: 'Triq', sector: 'Location de voitures', feature: 'Prix calculé selon les jours' },
+      hadid: { name: 'Hadid Club', sector: 'Salle de sport', feature: 'Planning des cours et abonnements' },
+      mizan: { name: 'Mizan', sector: 'Cabinet d’avocats', feature: 'Domaines expliqués et prise de rendez-vous' },
+      bunn: { name: 'Bunn!', sector: 'Torréfacteur de café', feature: 'Petite boutique avec panier' },
+      sahn: { name: 'Atelier Sahn', sector: 'Studio d’architecture', feature: 'Projets avec leurs plans' },
+      warda: { name: 'Warda', sector: 'Institut de beauté', feature: 'Choix des soins, durée et total' },
+      qasr: { name: 'Qasr El Layl', sector: 'Salle des fêtes', feature: 'Dates libres et devis selon les invités' },
+    },
   },
   projects: {
     shop: {

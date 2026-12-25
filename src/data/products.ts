@@ -1,5 +1,6 @@
-import { site } from '../config'
+import type { site } from '../config'
 import type { Language } from '../routing/paths'
+import { siteAddress } from './siteAddress'
 
 // The software we make and run ourselves. The texts live in the i18n dictionaries.
 export type ProductId = keyof typeof site.productSites
@@ -20,13 +21,13 @@ export const products: Product[] = [
 ]
 
 export function isOnline(product: Product): boolean {
-  return site.productSites[product.id] !== ''
+  return siteAddress(product.id) !== ''
 }
 
 // The three sites share the same addresses: French at the root, the other languages in their own folder.
 export function productPageUrl(product: Product, path: string, language: Language): string {
   const folder = language === 'fr' ? '/' : `/${language}/`
-  return `${site.productSites[product.id]}${folder}${path}`
+  return `${siteAddress(product.id)}${folder}${path}`
 }
 
 export function productScreen(product: Product, language: Language): string {

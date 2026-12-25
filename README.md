@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# Agency portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The agency's website, in French, Arabic and English. A static site: every page is rendered at build time.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
+npm run build         # static site in build/client, and a list of what is missing before going online
+npm run build:local   # the same, linked to the other projects' previews on this computer: never publish it
+npm run preview       # http://localhost:4173, serves the last build
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## The work it shows
+
+| Section | Projects | Where they live |
+|---|---|---|
+| Our software | Sahla, Stokaty, online shops | `appointment-system`, `inventory` and `e-commerce`, each in `apps/landing` |
+| Concept projects | Six trades | Here, in `src/projects/` |
+| Example sites | Eight trades | `landing-gallery` |
+
+Sites that live elsewhere have their public address in `src/config.ts` (`productSites`, `gallerySite`).
+While an address is empty, the card has no link and says "online soon".
+
+The pictures in `public/gallery/` are copies of `landing-gallery/public/previews/`.

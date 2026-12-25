@@ -8,4 +8,6 @@ export const site = {
   // Where each product's own site is online, such as 'https://sahla.example.com' (no final slash).
   // While one is empty, its card says "coming soon" instead of linking to it.
   productSites: { sahla: '', stokaty: '', shops: '' },
+  // The same for the gallery of example sites (the landing-gallery project).
+  gallerySite: '',
 }

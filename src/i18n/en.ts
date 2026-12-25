@@ -56,6 +56,21 @@ export const en: Dictionary = {
     back: 'Back to our work',
     madeBy: 'A page designed by',
   },
+  examples: {
+    title: 'Try them out.',
+    lead: 'Eight more examples: book a table, fill a basket, work out a quote.',
+    all: 'See the whole gallery',
+    items: {
+      kanoun: { name: 'El Kanoun', sector: 'Restaurant', feature: 'Menu and table booking' },
+      triq: { name: 'Triq', sector: 'Car rental', feature: 'Price worked out by the day' },
+      hadid: { name: 'Hadid Club', sector: 'Gym', feature: 'Class timetable and memberships' },
+      mizan: { name: 'Mizan', sector: 'Law firm', feature: 'Plain explanations and appointments' },
+      bunn: { name: 'Bunn!', sector: 'Coffee roaster', feature: 'Small shop with a basket' },
+      sahn: { name: 'Atelier Sahn', sector: 'Architecture studio', feature: 'Projects with their plans' },
+      warda: { name: 'Warda', sector: 'Beauty salon', feature: 'Pick treatments, see time and total' },
+      qasr: { name: 'Qasr El Layl', sector: 'Wedding hall', feature: 'Free dates and a quote by guests' },
+    },
+  },
   projects: {
     shop: {
       name: 'Zitouna',

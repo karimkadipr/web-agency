@@ -56,6 +56,21 @@ export const ar: Dictionary = {
     back: 'العودة إلى أعمالنا',
     madeBy: 'صفحة من تصميم',
   },
+  examples: {
+    title: 'جرّبها بنفسك.',
+    lead: 'ثمانية أمثلة أخرى: احجز طاولة، املأ السلة، احسب السعر.',
+    all: 'شاهد المعرض كاملا',
+    items: {
+      kanoun: { name: 'El Kanoun', sector: 'مطعم', feature: 'قائمة الأطباق وحجز طاولة' },
+      triq: { name: 'Triq', sector: 'كراء السيارات', feature: 'السعر يُحسب حسب عدد الأيام' },
+      hadid: { name: 'Hadid Club', sector: 'قاعة رياضة', feature: 'برنامج الحصص والاشتراكات' },
+      mizan: { name: 'Mizan', sector: 'مكتب محاماة', feature: 'شرح المجالات وطلب موعد' },
+      bunn: { name: 'Bunn!', sector: 'محمصة قهوة', feature: 'متجر صغير مع سلة' },
+      sahn: { name: 'Atelier Sahn', sector: 'مكتب هندسة معمارية', feature: 'المشاريع مع مخططاتها' },
+      warda: { name: 'Warda', sector: 'صالون تجميل', feature: 'اختيار الخدمات مع المدة والمجموع' },
+      qasr: { name: 'Qasr El Layl', sector: 'قاعة أفراح', feature: 'التواريخ المتاحة والسعر حسب المدعوين' },
+    },
+  },
   projects: {
     shop: {
       name: 'زيتونة',

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "react-router dev",
     "build": "tsc -b && react-router build",
+    "build:local": "tsc -b && react-router build --mode preview",
     "lint": "oxlint",
     "preview": "node scripts/preview.mjs"
   },

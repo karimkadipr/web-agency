@@ -1,4 +1,5 @@
 import { Contact } from './Contact'
+import { Examples } from './Examples'
 import { Faq } from './Faq'
 import { Footer } from './Footer'
 import { Hero } from './Hero'
@@ -24,6 +25,7 @@ export default function BoldPage() {
         <Why />
         <Products />
         <Work />
+        <Examples />
         <Services />
         <Process />
         <Support />
