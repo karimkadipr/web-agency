@@ -1,6 +1,5 @@
 import type { MetaDescriptor } from 'react-router'
 import { site } from '../config'
-import { projectStyle, type ProjectId } from '../data/projects'
 import { dictionaries } from '../i18n/language'
 import { defaultLanguage, languageCodes, languageFromPath, languagesOfPage, pathInLanguage, type Language } from '../routing/paths'
 import { defaultVariant, variants, type VariantId } from '../variants/registry'
@@ -26,19 +25,6 @@ export function portfolioMeta(pathname: string, variant: VariantId): MetaDescrip
     indexable: isHomePage,
   })
   return isHomePage ? [...tags, businessData(languageFromPath(pathname))] : tags
-}
-
-// A concept page is a showcase for an invented business, so it stays out of search results.
-export function projectMeta(pathname: string, id: ProjectId): MetaDescriptor[] {
-  const t = dictionaries[languageFromPath(pathname)]
-  const text = t.projects[id]
-  return pageMeta({
-    pathname,
-    title: `${text.name} · ${t.work.concept} ${site.brand}`,
-    description: text.summary,
-    themeColor: projectStyle(id).background,
-    indexable: false,
-  })
 }
 
 export function absoluteUrl(pathname: string): string {

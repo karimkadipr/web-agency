@@ -1,8 +1,7 @@
-import { projects, type ProjectStyle } from '../../data/projects'
+import { gallerySites, type GallerySiteId } from '../../data/gallerySites'
 import { useLanguage } from '../../i18n/language'
-import { ProjectLink } from '../../shared/ProjectLink'
-import { ProjectPreview } from '../../shared/ProjectPreview'
-import { ArrowIcon } from '../../shared/ui'
+import { GalleryScreen } from '../../shared/GalleryScreen'
+import { GallerySiteLink } from '../../shared/GallerySiteLink'
 import { twoDigits } from '../../shared/format'
 import { Section, SectionHeading } from './ui'
 
@@ -11,45 +10,29 @@ export function Work() {
 
   return (
     <Section id="work" className="border-t border-line">
-      <SectionHeading title={t.work.title} lead={t.work.lead} />
+      <SectionHeading title={t.examples.title} lead={t.examples.lead} />
       <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} number={index + 1} />
+        {gallerySites.map((id, index) => (
+          <SiteCard key={id} id={id} number={index + 1} />
         ))}
       </div>
     </Section>
   )
 }
 
-function ProjectCard({ project, number }: { project: ProjectStyle; number: number }) {
+function SiteCard({ id, number }: { id: GallerySiteId; number: number }) {
   const { t } = useLanguage()
-  const text = t.projects[project.id]
+  const { name, sector, feature } = t.examples.items[id]
 
   return (
     <article className="group relative">
-      <div className="transition-transform duration-500 group-hover:-translate-y-1">
-        <ProjectPreview project={project} />
-      </div>
-      <div className="mt-5 flex items-baseline justify-between gap-4">
-        <h3 className="font-display text-3xl leading-none">
-          <span className="me-3 text-base text-muted tabular-nums">{twoDigits(number)}</span>
-          <ProjectLink id={project.id} className="after:absolute after:inset-0">{text.name}</ProjectLink>
-        </h3>
-        <span className="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-muted">{t.work.concept}</span>
-      </div>
-      <p className="mt-2 text-sm font-medium">{text.sector}</p>
-      <p className="mt-2 text-muted">{text.summary}</p>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {text.features.map((feature) => (
-          <li key={feature} className="rounded-full bg-card px-3 py-1 text-[13px]">
-            {feature}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-5 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 group-hover:underline">
-        {t.work.open}
-        <ArrowIcon />
-      </p>
+      <GalleryScreen id={id} className="rounded-2xl border border-line transition-transform duration-500 group-hover:-translate-y-1" />
+      <h3 className="mt-5 font-display text-3xl leading-none">
+        <span className="me-3 text-base text-muted tabular-nums">{twoDigits(number)}</span>
+        <GallerySiteLink id={id} className="underline-offset-4 group-hover:underline after:absolute after:inset-0">{name}</GallerySiteLink>
+      </h3>
+      <p className="mt-2 text-sm font-medium">{sector}</p>
+      <p className="mt-2 text-muted">{feature}</p>
     </article>
   )
 }

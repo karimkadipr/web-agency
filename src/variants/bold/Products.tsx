@@ -4,7 +4,7 @@ import { newTabProps } from '../../shared/format'
 import { ArrowIcon } from '../../shared/ui'
 import { Section, SectionHeading } from './ui'
 
-// Our own software, before the concept projects: the first card takes the whole row, the others share the next one.
+// Our own software, before the example sites: the first card takes the whole row, the others share the next one.
 export function Products() {
   const { t } = useLanguage()
 
@@ -20,7 +20,7 @@ export function Products() {
   )
 }
 
-function ProductCard({ product, isWide }: { product: Product; isWide: boolean }) {
+export function ProductCard({ product, isWide }: { product: Product; isWide: boolean }) {
   const { t, language } = useLanguage()
   const text = t.products.items[product.id]
 

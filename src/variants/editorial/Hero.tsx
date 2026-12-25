@@ -1,11 +1,11 @@
-import { projects } from '../../data/projects'
+import { gallerySites } from '../../data/gallerySites'
 import { useLanguage } from '../../i18n/language'
 import { whatsappLink } from '../../lib/whatsapp'
-import { ProjectPreview } from '../../shared/ProjectPreview'
+import { GalleryScreen } from '../../shared/GalleryScreen'
 import { Container, WhatsAppIcon } from '../../shared/ui'
 import { ButtonLink } from './ui'
 
-const heroProjects = projects.slice(0, 3)
+const heroSites = gallerySites.slice(0, 3)
 
 export function Hero() {
   const { t } = useLanguage()
@@ -39,9 +39,9 @@ export function Hero() {
 function HeroGallery() {
   return (
     <div className="mt-16 grid gap-5 sm:mt-20 md:grid-cols-3 md:items-end">
-      {heroProjects.map((project, index) => (
-        <div key={project.id} className={index === 1 ? 'md:-translate-y-8' : 'hidden md:block'}>
-          <ProjectPreview project={project} />
+      {heroSites.map((id, index) => (
+        <div key={id} className={index === 1 ? 'md:-translate-y-8' : 'hidden md:block'}>
+          <GalleryScreen id={id} isFirstView className="rounded-2xl border border-line" />
         </div>
       ))}
     </div>

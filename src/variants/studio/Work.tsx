@@ -1,8 +1,7 @@
-import { projects, type ProjectStyle } from '../../data/projects'
+import { gallerySites, type GallerySiteId } from '../../data/gallerySites'
 import { useLanguage } from '../../i18n/language'
-import { ProjectLink } from '../../shared/ProjectLink'
-import { ProjectPreview } from '../../shared/ProjectPreview'
-import { ArrowIcon } from '../../shared/ui'
+import { GalleryScreen } from '../../shared/GalleryScreen'
+import { GallerySiteLink } from '../../shared/GallerySiteLink'
 import { twoDigits } from '../../shared/format'
 import { MonoLabel, Section, SectionHeading } from './ui'
 
@@ -11,10 +10,10 @@ export function Work() {
 
   return (
     <Section id="work">
-      <SectionHeading index={1} label={t.nav.work} title={t.work.title} lead={t.work.lead} />
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => (
-          <CaseCard key={project.id} project={project} number={index + 1} />
+      <SectionHeading index={1} label={t.nav.work} title={t.examples.title} lead={t.examples.lead} />
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {gallerySites.map((id, index) => (
+          <CaseCard key={id} id={id} number={index + 1} />
         ))}
       </div>
     </Section>
@@ -22,35 +21,19 @@ export function Work() {
 }
 
 // A dark case card with a bracketed header row, as on Shade.
-function CaseCard({ project, number }: { project: ProjectStyle; number: number }) {
+function CaseCard({ id, number }: { id: GallerySiteId; number: number }) {
   const { t } = useLanguage()
-  const text = t.projects[project.id]
+  const { name, sector, feature } = t.examples.items[id]
 
   return (
     <article className="group relative flex flex-col border border-line bg-card p-4 transition-colors hover:border-ink/35">
-      <div className="mb-4 flex items-center justify-between">
-        <MonoLabel>[ {twoDigits(number)} ]</MonoLabel>
-        <MonoLabel className="text-accent">{t.work.concept}</MonoLabel>
-      </div>
-      <div className="transition-transform duration-500 group-hover:-translate-y-1">
-        <ProjectPreview project={project} />
-      </div>
+      <MonoLabel className="mb-4">[ {twoDigits(number)} ]</MonoLabel>
+      <GalleryScreen id={id} className="transition-transform duration-500 group-hover:-translate-y-1" />
       <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.02em] rtl:tracking-normal">
-        <ProjectLink id={project.id} className="after:absolute after:inset-0">{text.name}</ProjectLink>
+        <GallerySiteLink id={id} className="after:absolute after:inset-0">{name}</GallerySiteLink>
       </h3>
-      <p className="mt-1 text-sm text-ink/80">{text.sector}</p>
-      <p className="mt-3 text-sm text-muted">{text.summary}</p>
-      <ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-5">
-        {text.features.map((feature) => (
-          <li key={feature}>
-            <MonoLabel className="normal-case">+ {feature}</MonoLabel>
-          </li>
-        ))}
-      </ul>
-      <MonoLabel className="mt-4 inline-flex items-center gap-1.5 text-accent">
-        {t.work.open}
-        <ArrowIcon className="size-3.5" />
-      </MonoLabel>
+      <p className="mt-1 text-sm text-ink/80">{sector}</p>
+      <p className="mt-3 text-sm text-muted">{feature}</p>
     </article>
   )
 }

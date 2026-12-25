@@ -1,21 +1,21 @@
 import { Link } from 'react-router'
 import { packageOffers } from '../shared/packages'
-import { ProjectPreview } from '../shared/ProjectPreview'
+import { GalleryScreen } from '../shared/GalleryScreen'
 import { ArrowIcon, Container, WhatsAppIcon } from '../shared/ui'
 import { findProduct } from '../data/products'
-import { projectStyle } from '../data/projects'
 import { services, serviceStyle, type ServiceId } from '../data/services'
 import { useLanguage } from '../i18n/language'
 import { whatsappLink } from '../lib/whatsapp'
 import { homePath, servicePath, type ServiceLanguage } from '../routing/paths'
 import { Contact } from '../variants/bold/Contact'
 import { QuestionList } from '../variants/bold/Faq'
+import { ExampleCards } from '../variants/bold/Examples'
 import { Footer } from '../variants/bold/Footer'
 import { Nav } from '../variants/bold/Nav'
 import { AllPricesLink, IncludedEverywhere, PriceLine, ProductPriceLink } from '../variants/bold/Packages'
+import { ProductCard } from '../variants/bold/Products'
 import { candyAt } from '../variants/bold/styles'
 import { Asterisk, ButtonLink, Section, SectionHeading } from '../variants/bold/ui'
-import { ProjectCards } from '../variants/bold/Work'
 import { servicesContent, type ServicesContent } from './content'
 
 type ServiceProps = { id: ServiceId }
@@ -50,7 +50,7 @@ function useServicesContent(): ServicesContent {
 function Hero({ id }: ServiceProps) {
   const content = useServicesContent()
   const text = content.items[id]
-  const { surface, mainProject } = serviceStyle(id)
+  const { surface, mainSite } = serviceStyle(id)
 
   return (
     <section id="top" className="pt-3">
@@ -65,7 +65,7 @@ function Hero({ id }: ServiceProps) {
             <AskButton id={id} className="mt-8" />
           </div>
           <div className="mx-auto w-full max-w-lg rotate-2 pb-4">
-            <ProjectPreview project={projectStyle(mainProject)} />
+            <GalleryScreen id={mainSite} isFirstView className="rounded-2xl border-2 border-ink" />
           </div>
         </div>
       </Container>
@@ -143,13 +143,15 @@ function Fit({ id }: ServiceProps) {
   )
 }
 
+// Our own product when the service is one, sites of the gallery otherwise.
 function Examples({ id }: ServiceProps) {
   const content = useServicesContent()
+  const { price, examples } = serviceStyle(id)
 
   return (
     <Section id="examples">
       <SectionHeading title={content.examplesTitle} />
-      <ProjectCards projects={serviceStyle(id).examples.map(projectStyle)} />
+      {'product' in price ? <ProductCard product={findProduct(price.product)} isWide /> : <ExampleCards sites={examples} />}
     </Section>
   )
 }

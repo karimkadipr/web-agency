@@ -1,4 +1,4 @@
-import { projects } from '../../data/projects'
+import { gallerySites } from '../../data/gallerySites'
 import { useLanguage } from '../../i18n/language'
 import { whatsappLink } from '../../lib/whatsapp'
 import { ArrowIcon, Container, WhatsAppIcon } from '../../shared/ui'
@@ -47,16 +47,16 @@ function SignalCircle() {
   )
 }
 
-// The six sectors, numbered like an index along the bottom of the hero.
+// The gallery's sectors, numbered like an index along the bottom of the hero.
 function SectorIndex() {
   const { t } = useLanguage()
 
   return (
-    <ul className="mt-16 grid grid-cols-2 border-t border-line pt-5 sm:grid-cols-3 lg:grid-cols-6">
-      {projects.map((project, index) => (
-        <li key={project.id} className="py-2 pe-4">
+    <ul className="mt-16 grid grid-cols-2 border-t border-line pt-5 sm:grid-cols-4 lg:grid-cols-8">
+      {gallerySites.map((id, index) => (
+        <li key={id} className="py-2 pe-4">
           <MonoLabel className="text-accent">{twoDigits(index + 1)}</MonoLabel>
-          <p className="mt-1 text-sm text-ink/80">{t.projects[project.id].sector}</p>
+          <p className="mt-1 text-sm text-ink/80">{t.examples.items[id].sector}</p>
         </li>
       ))}
     </ul>

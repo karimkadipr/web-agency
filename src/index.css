@@ -76,12 +76,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* A drawing with its own font, further down the page: the font is only fetched when it gets near the screen.
-   Its size comes from its aspect ratio, so nothing moves when it appears. */
-@utility draw-when-near {
-  content-visibility: auto;
-}
-
 /* A row of words that scrolls forever (Bold variant). The track holds its content twice. */
 .marquee-track {
   --marquee-shift: -50%;
@@ -128,9 +122,4 @@ html[dir="rtl"] .marquee-track {
   .loading-line {
     animation: none;
   }
-}
-
-/* Concept project pages: each brand sets these two variables on its frame (BrandFrame). */
-@utility font-brand {
-  font-family: var(--brand-display);
 }

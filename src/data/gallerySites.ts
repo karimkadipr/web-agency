@@ -20,3 +20,10 @@ export function gallerySiteUrl(id: GallerySiteId, language: Language): string {
 export function galleryScreen(id: GallerySiteId, language: Language): string {
   return `/gallery/${id}-${language}.webp`
 }
+
+// The top of the site on a phone. Only the sites in the "Why us" posters have one.
+export type PosterSiteId = Extract<GallerySiteId, 'kanoun' | 'warda' | 'hadid'>
+
+export function galleryPhoneScreen(id: PosterSiteId, language: Language): string {
+  return `/gallery/${id}-${language}-phone.webp`
+}

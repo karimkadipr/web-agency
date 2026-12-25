@@ -59,10 +59,6 @@ FONTS = [
     Font("cairo", "@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2", ARABIC, ARABIC_FEATURES, {"wght": (700, 800)}),
     arabic_weight("ibm-plex-sans-arabic-400", "ibm-plex-sans-arabic", 400),
     arabic_weight("ibm-plex-sans-arabic-700", "ibm-plex-sans-arabic", 700),
-    arabic_weight("amiri-700", "amiri", 700),
-    arabic_weight("reem-kufi-700", "reem-kufi", 700),
-    arabic_weight("noto-kufi-arabic-700", "noto-kufi-arabic", 700),
-    arabic_weight("tajawal-700", "tajawal", 700),
 ]
 
 

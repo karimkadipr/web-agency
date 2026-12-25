@@ -1,4 +1,3 @@
-import type { ProjectId } from '../data/projects'
 import type { ServiceId } from '../data/services'
 import { defaultVariant, type VariantId } from '../variants/registry'
 
@@ -6,16 +5,6 @@ import { defaultVariant, type VariantId } from '../variants/registry'
 export const languageCodes = ['fr', 'ar', 'en'] as const
 export type Language = (typeof languageCodes)[number]
 export const defaultLanguage: Language = 'fr'
-
-// The last part of each concept page's address: /fr/work/zitouna.
-export const projectSlugs = {
-  shop: 'zitouna',
-  restaurant: 'maison-lina',
-  clinic: 'cabinet-nour',
-  travel: 'rihla-voyages',
-  listings: 'bayt-immo',
-  training: 'kalima',
-} satisfies Record<ProjectId, string>
 
 // The address of each service page: /fr/boutique-en-ligne. The same in every language, so links stay readable.
 export const serviceSlugs = {
@@ -37,10 +26,6 @@ export function homePath(language: Language): string {
 // The default variant is the home page itself; the others are kept for comparing designs.
 export function variantPath(language: Language, variant: VariantId): string {
   return variant === defaultVariant ? homePath(language) : `/${language}/design/${variant}`
-}
-
-export function projectPath(language: Language, id: ProjectId): string {
-  return `/${language}/work/${projectSlugs[id]}`
 }
 
 export function servicePath(language: Language, id: ServiceId): string {

@@ -18,7 +18,6 @@ npm run lint
 | Section | Projects | Where they live |
 |---|---|---|
 | Our software | Sahla, Stokaty, online shops | `appointment-system`, `inventory` and `e-commerce`, each in `apps/landing` |
-| Concept projects | Six trades. They leave the home page once `gallerySite` is set | Here, in `src/projects/` |
 | Example sites | Eight trades | `landing-gallery` |
 
 Sites that live elsewhere have their public address in `src/config.ts` (`productSites`, `gallerySite`).

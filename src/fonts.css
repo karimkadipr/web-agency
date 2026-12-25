@@ -1,6 +1,6 @@
 /*
   The home page's fonts, served from our own domain so nothing blocks the first paint.
-  The files in src/fonts/ hold only the characters and weights we use (scripts/subset-fonts.py). The concept pages load their full families from Google (src/fonts.ts).
+  The files in src/fonts/ hold only the characters and weights we use (scripts/subset-fonts.py). The two designs we didn't keep load their fonts from Google (src/fonts.ts).
 */
 
 /* Headings and body. Latin words on the Arabic page use Bricolage Grotesque, which the logo already loads. */
@@ -42,71 +42,5 @@
   font-weight: 700;
   font-display: swap;
   src: url("./fonts/ibm-plex-sans-arabic-700.woff2") format("woff2");
-  unicode-range: U+060C, U+061B, U+061F, U+0621-0652, U+0660-066D, U+0670-0671, U+067E, U+0686, U+0698, U+06A4, U+06A8-06A9, U+06AF, U+06CC, U+200C-200F;
-}
-
-/* One bold weight of each concept project's font, for the drawn previews */
-
-@font-face {
-  font-family: "Fraunces";
-  font-weight: 700;
-  font-display: swap;
-  src: url("@fontsource/fraunces/files/fraunces-latin-700-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Newsreader";
-  font-weight: 700;
-  font-display: swap;
-  src: url("@fontsource/newsreader/files/newsreader-latin-700-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "DM Serif Display";
-  font-weight: 400;
-  font-display: swap;
-  src: url("@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-weight: 700;
-  font-display: swap;
-  src: url("@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Reem Kufi";
-  font-weight: 700;
-  font-display: swap;
-  src: url("./fonts/reem-kufi-700.woff2") format("woff2");
-  unicode-range: U+060C, U+061B, U+061F, U+0621-0652, U+0660-066D, U+0670-0671, U+067E, U+0686, U+0698, U+06A4, U+06A8-06A9, U+06AF, U+06CC, U+200C-200F;
-}
-
-@font-face {
-  font-family: "Amiri";
-  font-weight: 700;
-  font-display: swap;
-  src: url("./fonts/amiri-700.woff2") format("woff2");
-  unicode-range: U+060C, U+061B, U+061F, U+0621-0652, U+0660-066D, U+0670-0671, U+067E, U+0686, U+0698, U+06A4, U+06A8-06A9, U+06AF, U+06CC, U+200C-200F;
-}
-
-@font-face {
-  font-family: "Noto Kufi Arabic";
-  font-weight: 700;
-  font-display: swap;
-  src: url("./fonts/noto-kufi-arabic-700.woff2") format("woff2");
-  unicode-range: U+060C, U+061B, U+061F, U+0621-0652, U+0660-066D, U+0670-0671, U+067E, U+0686, U+0698, U+06A4, U+06A8-06A9, U+06AF, U+06CC, U+200C-200F;
-}
-
-@font-face {
-  font-family: "Tajawal";
-  font-weight: 700;
-  font-display: swap;
-  src: url("./fonts/tajawal-700.woff2") format("woff2");
   unicode-range: U+060C, U+061B, U+061F, U+0621-0652, U+0660-066D, U+0670-0671, U+067E, U+0686, U+0698, U+06A4, U+06A8-06A9, U+06AF, U+06CC, U+200C-200F;
 }

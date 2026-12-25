@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, type LinksFunction } from 'react-router'
-import { projectStyle } from './data/projects'
 import { headlineFont } from './fonts'
 import { isRtlLanguage } from './i18n/language'
 import { LanguageProvider } from './i18n/LanguageProvider'
@@ -17,12 +16,11 @@ export const links: LinksFunction = () => [
   { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
 ]
 
-// The HTML document around every page. Its language, direction, variant and background come from the route.
+// The HTML document around every page. Its language, direction and variant come from the route.
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const page = usePageHandle()
   const language = page.notFound ? defaultLanguage : languageFromPath(pathname)
-  const background = page.project ? projectStyle(page.project).background : undefined
 
   return (
     <html lang={language} dir={isRtlLanguage(language) ? 'rtl' : 'ltr'} data-variant={page.variant}>
@@ -34,8 +32,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <style id={pageStylesId} dangerouslySetInnerHTML={{ __html: pageStyles }} />
         <Links />
       </head>
-      {/* The body colour shows when a page is pulled past its ends on a phone. */}
-      <body style={background ? { background } : undefined}>
+      <body>
         <LanguageProvider language={language}>{children}</LanguageProvider>
         <ScrollRestoration />
         <Scripts />

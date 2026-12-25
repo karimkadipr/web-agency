@@ -1,41 +1,24 @@
-import { projectStyle, type ProjectId } from '../../data/projects'
+import { galleryPhoneScreen, type PosterSiteId } from '../../data/gallerySites'
 import { useLanguage } from '../../i18n/language'
 import { SearchIcon } from './WhyIcons'
 
 // The drawings inside the "Why us" panels.
 
-const posters: { id: ProjectId; position: string }[] = [
-  { id: 'restaurant', position: 'mt-8 -rotate-6' },
-  { id: 'clinic', position: 'z-10 -mx-1 rotate-1' },
-  { id: 'listings', position: 'mt-12 rotate-6' },
+const posters: { id: PosterSiteId; position: string }[] = [
+  { id: 'kanoun', position: 'mt-8 -rotate-6' },
+  { id: 'warda', position: 'z-10 -mx-1 rotate-1' },
+  { id: 'hadid', position: 'mt-12 rotate-6' },
 ]
 
 // Three trades side by side: same studio, three different characters.
 export function DesignPosters() {
+  const { language } = useLanguage()
+
   return (
     <div aria-hidden="true" className="flex items-start justify-center px-2 pb-4">
-      {posters.map((poster) => (
-        <Poster key={poster.id} {...poster} />
+      {posters.map(({ id, position }) => (
+        <img key={id} src={galleryPhoneScreen(id, language)} alt="" width={390} height={737} loading="lazy" className={`h-auto w-1/3 max-w-48 min-w-0 rounded-2xl border-2 border-ink sm:rounded-3xl ${position}`} />
       ))}
-    </div>
-  )
-}
-
-function Poster({ id, position }: { id: ProjectId; position: string }) {
-  const { t, isRtl } = useLanguage()
-  const project = projectStyle(id)
-  const text = t.projects[id]
-  const fontFamily = isRtl ? project.arabicFont : project.latinFont
-
-  return (
-    <div
-      className={`draw-when-near flex aspect-[9/17] w-1/3 max-w-48 min-w-0 flex-col rounded-2xl border-2 border-ink p-3 sm:rounded-3xl sm:p-4 ${position}`}
-      style={{ background: project.background, color: project.ink }}
-    >
-      <p className="truncate text-[10px] font-bold sm:text-sm" style={{ fontFamily }}>{text.name}</p>
-      <div className="mt-3 min-h-[34%] flex-1 rounded-lg sm:rounded-xl" style={{ background: project.accent }} />
-      <p className="mt-3 text-[11px] leading-[1.1] font-bold sm:text-lg lg:text-base xl:text-lg rtl:leading-snug" style={{ fontFamily }}>{text.headline}</p>
-      <span className="mt-3 h-2.5 w-2/3 rounded-full sm:h-3" style={{ background: project.accent }} />
     </div>
   )
 }
@@ -64,10 +47,10 @@ export function LoadingPage() {
   )
 }
 
-// A search and its answer, using the dentist concept as the example.
+// A search and its answer, using the law firm of our gallery as the example.
 export function SearchResult() {
   const { t } = useLanguage()
-  const clinic = t.projects.clinic
+  const { name, sector, feature } = t.examples.items.mizan
 
   return (
     <div className="rounded-2xl border-2 border-ink bg-card p-5">
@@ -77,12 +60,12 @@ export function SearchResult() {
       </div>
       <div className="mt-5 px-1">
         <p className="text-sm text-muted">
-          {t.why.seo.example} · {clinic.sector}
+          {t.why.seo.example} · {sector}
         </p>
         <p className="mt-1 text-xl font-semibold text-[#1a4fc4]">
-          {clinic.name} · {clinic.cta}
+          {name} · {sector}
         </p>
-        <p className="mt-1 text-[15px] text-ink/75">{clinic.summary}</p>
+        <p className="mt-1 text-[15px] text-ink/75">{feature}</p>
       </div>
     </div>
   )

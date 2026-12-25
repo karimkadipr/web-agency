@@ -8,7 +8,7 @@ export function Packages() {
   return (
     <Section id="packages" className="border-t border-line">
       <SectionHeading title={t.packages.title} lead={t.packages.lead} />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-3">
         {packageOffers(t, language).map((offer) => (
           <PackageCard key={offer.name} offer={offer} />
         ))}

@@ -1,16 +1,6 @@
 import type { GallerySiteId } from '../data/gallerySites'
 import type { ProductId } from '../config'
 import type { ProductPageId } from '../data/products'
-import type { ProjectId } from '../data/projects'
-
-type ProjectText = {
-  name: string
-  sector: string
-  summary: string
-  headline: string
-  cta: string
-  features: string[]
-}
 
 type ProductText = { name: string; sector: string; summary: string; screen: string }
 type ExampleText = { name: string; sector: string; feature: string }
@@ -36,9 +26,7 @@ export type Dictionary = {
     support: LinkedReason
   }
   products: { title: string; lead: string; soon: string; open: Record<ProductPageId, string>; items: Record<ProductId, ProductText> }
-  work: { title: string; lead: string; concept: string; open: string; back: string; madeBy: string }
   examples: { title: string; lead: string; all: string; items: Record<GallerySiteId, ExampleText> }
-  projects: Record<ProjectId, ProjectText>
   process: { title: string; steps: Step[] }
   support: { title: string; items: Step[]; chatLabel: string; chat: ChatMessage[] }
   services: { title: string; items: Service[] }
@@ -117,7 +105,7 @@ export const fr: Dictionary = {
       title: 'Google comprend ce que vous faites.',
       points: ['Votre métier et votre ville', 'Arabe et français', 'Bel aperçu sur WhatsApp'],
       example: 'Exemple',
-      query: 'dentiste alger',
+      query: 'avocat alger',
     },
     delivery: { title: 'Livré vite.', text: 'La date est fixée dès le devis.', link: 'Voir les étapes' },
     support: { title: 'Toujours là après.', text: 'Un problème ? On le répare.', link: 'Voir le suivi' },
@@ -133,17 +121,9 @@ export const fr: Dictionary = {
       shops: { name: 'Boutiques en ligne', sector: 'E-commerce', summary: 'Une boutique prête à vendre : paiement à la livraison, prix par wilaya et vingt et un thèmes.', screen: 'La page d’accueil d’une boutique de vêtements' },
     },
   },
-  work: {
-    title: 'Imaginez le vôtre.',
-    lead: 'Six projets concept, un par métier.',
-    concept: 'Projet concept',
-    open: 'Voir la page',
-    back: 'Retour aux travaux',
-    madeBy: 'Une page imaginée par',
-  },
   examples: {
     title: 'Essayez-les.',
-    lead: 'Huit autres exemples\u00a0: réservez une table, remplissez un panier, calculez un devis.',
+    lead: 'Huit exemples\u00a0: réservez une table, remplissez un panier, calculez un devis.',
     all: 'Voir toute la galerie',
     items: {
       kanoun: { name: 'El Kanoun', sector: 'Restaurant', feature: 'Carte et réservation de table' },
@@ -154,56 +134,6 @@ export const fr: Dictionary = {
       sahn: { name: 'Atelier Sahn', sector: 'Studio d’architecture', feature: 'Projets avec leurs plans' },
       warda: { name: 'Warda', sector: 'Institut de beauté', feature: 'Choix des soins, durée et total' },
       qasr: { name: 'Qasr El Layl', sector: 'Salle des fêtes', feature: 'Dates libres et devis selon les invités' },
-    },
-  },
-  projects: {
-    shop: {
-      name: 'Zitouna',
-      sector: 'Boutique en ligne',
-      summary: 'Une page produit pour une huile d’olive, avec le formulaire de commande à côté des photos et le paiement à la livraison.',
-      headline: 'L’huile d’olive de nos montagnes',
-      cta: 'Commander',
-      features: ['Paiement à la livraison', 'Wilaya et commune', 'Avis avec photos'],
-    },
-    restaurant: {
-      name: 'Maison Lina',
-      sector: 'Pâtisserie',
-      summary: 'Le menu avec les prix, les gâteaux sur commande et la commande directe sur WhatsApp.',
-      headline: 'Gâteaux faits maison, chaque matin',
-      cta: 'Commander sur WhatsApp',
-      features: ['Menu en DA', 'Gâteaux sur commande', 'Horaires et carte'],
-    },
-    clinic: {
-      name: 'Cabinet Nour',
-      sector: 'Dentiste',
-      summary: 'Les soins, le médecin et une demande de rendez-vous en trois champs.',
-      headline: 'Votre sourire, entre de bonnes mains',
-      cta: 'Prendre rendez-vous',
-      features: ['Demande de rendez-vous', 'Spécialités', 'Adresse et horaires'],
-    },
-    travel: {
-      name: 'Rihla Voyages',
-      sector: 'Agence de voyage',
-      summary: 'Les offres Omra et séjours en cartes, avec les dates, l’hôtel et le prix.',
-      headline: 'Omra et séjours, tout compris',
-      cta: 'Voir les offres',
-      features: ['Offres avec prix', 'Aide visa', 'Réservation WhatsApp'],
-    },
-    listings: {
-      name: 'Bayt Immo',
-      sector: 'Agence immobilière',
-      summary: 'Des annonces filtrées par wilaya et budget, avec un bouton WhatsApp sur chaque bien.',
-      headline: 'Trouvez votre appartement à Alger',
-      cta: 'Voir les biens',
-      features: ['Filtre par wilaya', 'Prix en DA', 'Contact direct'],
-    },
-    training: {
-      name: 'Kalima',
-      sector: 'École de langues',
-      summary: 'Les cours, le programme, la prochaine rentrée et l’inscription par téléphone.',
-      headline: 'Anglais et français, tous niveaux',
-      cta: 'S’inscrire',
-      features: ['Programme détaillé', 'Prochaine rentrée', 'Inscription rapide'],
     },
   },
   process: {
